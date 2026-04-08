@@ -1,5 +1,5 @@
 {
-  "name": "exercises_02.union-types_04.problem.discriminated-unions",
+  "name": "exercises_03.literal-types_01.problem.preserve-literals",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

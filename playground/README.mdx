@@ -1,25 +1,17 @@
-# Discriminated Unions
+# Preserve Literals
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/discriminated-unions" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/3-literal-types/preserve-literals" />
 
-👨‍💼 Discriminated unions (also called "tagged unions" or "algebraic data types")
-are a pattern where each type in a union has a common "discriminant" property
-with a literal type value.
-
-```ts
-type Circle = { kind: 'circle'; radius: number }
-type Rectangle = { kind: 'rectangle'; width: number; height: number }
-type Shape = Circle | Rectangle
-```
-
-The `kind` property lets TypeScript narrow the type automatically. This is how
-you **make invalid states unrepresentable**—the type system ensures you can only
-create valid combinations.
+👨‍💼 We store role permissions in a configuration object. Without `as const`,
+TypeScript widens the booleans to `boolean`, which loses useful information.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create discriminated unions for API responses
-2. Create discriminated unions for payment methods
-3. Handle all cases with exhaustiveness checking
+1. Add `as const` to the `roles` object
+2. Create a `Role` type using `keyof typeof roles`
+3. Fix the `adminCanDelete` assignment
+4. Implement `canDeleteUsers` using the `roles` data
 
-📜 [TypeScript Handbook - Discriminated Unions](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions)
+💰 `as const` preserves `true` and `false` as literal types, not just `boolean`.
+
+📜 [TypeScript Handbook - Literal Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types)

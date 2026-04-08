@@ -1,5 +1,5 @@
 {
-  "name": "exercises_01.type-aliases_02.problem.composition",
+  "name": "exercises_02.union-types_01.problem.multiple-types",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

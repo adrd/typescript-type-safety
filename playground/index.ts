@@ -1,41 +1,40 @@
-// Record Types
-// Building lookup tables with type aliases
+// Working with Union Types
 
-type User = {
-	id: string
-	name: string
-	role: string
+// 🐨 Create a type `ID` that can be string or number
+type ID = string | number
+
+// 🐨 Create a function `formatId` that takes an ID and returns a string
+// If it's a number, prefix with '#'
+// If it's a string, return as-is
+function formatId(id: ID): string {
+    if (typeof id === "number") {
+        return `#${id}`
+    } else {
+        return id
+    }
 }
 
-const users: Array<User> = [
-	{ id: 'u1', name: 'Ava', role: 'admin' },
-	{ id: 'u2', name: 'Ben', role: 'member' },
-]
+console.log(formatId(123))      // "#123"
+console.log(formatId('abc'))    // "abc"
 
-// 🐨 Create a UsersById type using Record to map IDs to User
-// 🦺 Use string keys for IDs
-type UsersById = Record<string, User>
+// 🐨 Create a type `Result` that can be string (success) or Error (failure)
+type Result = string | Error
 
-// 🐨 Create a RoleCounts type using Record to map role strings to numbers
-// 🦺 Use string keys for the role names
-type RoleCounts = Record<string, number>
-
-// 🐨 Create a usersById object that matches UsersById
-const usersById: UsersById = {
-	u1: users[0],
-	u2: users[1],
+// 🐨 Create a function `processResult` that takes a Result
+// If it's a string, return "Success: [value]"
+// If it's an Error, return "Error: [message]"
+// 💰 Check the type before accessing properties
+function processResult(result: Result) {
+    if (result instanceof Error) {
+        return `Error: ${result.message}`
+    } 
+    
+    return `Success: ${result}`
 }
 
-console.log('Users by ID:', usersById)
+console.log(processResult('Done!'))          // "Success: Done!"
+console.log(processResult(new Error('Oops'))) // "Error: Oops"
 
-// 🐨 Create a roleCounts object that matches RoleCounts
-const roleCounts: RoleCounts = {
-	admin: 1,
-	member: 1,
-}
-
-console.log('Role counts:', roleCounts)
-
-// 🐨 Export `usersById` and `roleCounts`. Tests import these by name and check
-// that the values match your Record-based types.
-export { usersById, roleCounts }
+// 🐨 Export `formatId` and `processResult`. Tests import these by name and
+// check the formatted output for both union cases.
+export { formatId, processResult }

@@ -1,14 +1,24 @@
-# Record Types
+# Multiple Types
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/1-type-aliases/record-type" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/multiple-types" />
 
-👨‍💼 We need a lookup table by ID and a count for each role. A `Record` type
-gives us a clean way to describe those object shapes.
+👨‍💼 Sometimes a value can be one of several types. Union types let you express
+this.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create a `UsersById` type using `Record`
-2. Create a `RoleCounts` type using `Record`
-3. Create objects that match those types
+1. Create a type for values that can be string or number
+2. Create a type for IDs that can be string or number
+3. Write functions that handle union types
 
-📜 [TypeScript Handbook - Record](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)
+<callout-info>
+	`typeof` checks if a value is a string, number, boolean, or symbol. For
+	example, `typeof value === 'string'` returns true if value is a string.
+</callout-info>
+
+<callout-info>
+	`instanceof` checks if an object was created from a particular class. For
+	example, `value instanceof Error` returns true if value is an Error object.
+</callout-info>
+
+📜 [TypeScript Handbook - Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)

@@ -2,6 +2,25 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
+await test('type guard helpers are exported', () => {
+	assert.ok(
+		'isStringArray' in solution,
+		'🚨 Make sure you export "isStringArray" - add: export { isStringArray, ... }',
+	)
+	assert.ok(
+		'isAdminUser' in solution,
+		'🚨 Make sure you export "isAdminUser" - add: export { isAdminUser, ... }',
+	)
+	assert.ok(
+		'isRegularUser' in solution,
+		'🚨 Make sure you export "isRegularUser" - add: export { isRegularUser, ... }',
+	)
+	assert.ok(
+		'isGuestUser' in solution,
+		'🚨 Make sure you export "isGuestUser" - add: export { isGuestUser, ... }',
+	)
+})
+
 await test('normalizeText is exported', () => {
 	assert.ok(
 		'normalizeText' in solution,
@@ -16,21 +35,29 @@ await test('describeUser is exported', () => {
 	)
 })
 
+await test('isStringArray should detect string arrays', () => {
+	assert.strictEqual(
+		solution.isStringArray(['hello', 'world']),
+		true,
+		'🚨 isStringArray should return true for string arrays - check your Array.isArray and item checks',
+	)
+	assert.strictEqual(
+		solution.isStringArray('hello'),
+		false,
+		'🚨 isStringArray should return false for strings - check your array check',
+	)
+	assert.strictEqual(
+		solution.isStringArray([1, 2, 3]),
+		false,
+		'🚨 isStringArray should return false for non-string arrays - verify item type checks',
+	)
+})
+
 await test('normalizeText should trim string input', () => {
 	assert.strictEqual(
 		solution.normalizeText('  hello  '),
 		'hello',
-		'🚨 normalizeText should trim whitespace from strings - check your type narrowing for strings',
-	)
-	assert.strictEqual(
-		solution.normalizeText('world'),
-		'world',
-		'🚨 normalizeText should return strings unchanged if no whitespace - check your type narrowing for strings',
-	)
-	assert.strictEqual(
-		solution.normalizeText('  test  '),
-		'test',
-		'🚨 normalizeText should trim whitespace from strings - check your type narrowing for strings',
+		'🚨 normalizeText should trim strings - check your string branch',
 	)
 })
 
@@ -38,74 +65,63 @@ await test('normalizeText should join array input', () => {
 	assert.strictEqual(
 		solution.normalizeText(['hello', 'world']),
 		'hello world',
-		'🚨 normalizeText should join array elements with spaces - check your type narrowing for arrays',
-	)
-	assert.strictEqual(
-		solution.normalizeText(['a', 'b', 'c']),
-		'a b c',
-		'🚨 normalizeText should join multiple array elements - check your type narrowing for arrays',
-	)
-	assert.strictEqual(
-		solution.normalizeText(['single']),
-		'single',
-		'🚨 normalizeText should handle single-element arrays - check your type narrowing for arrays',
+		'🚨 normalizeText should join array elements with spaces - check your array branch',
 	)
 })
 
-await test('normalizeText should handle array with spaces', () => {
-	// The function joins with space and then trims the result
+await test('isAdminUser should identify admin users', () => {
 	assert.strictEqual(
-		solution.normalizeText(['  hello  ', '  world  ']),
-		'hello     world',
-		'🚨 normalizeText should join array elements before trimming - check your array handling logic',
+		solution.isAdminUser({ permissions: ['read', 'write'] }),
+		true,
+		'🚨 isAdminUser should return true for admin shape - check your permissions check',
+	)
+	assert.strictEqual(
+		solution.isAdminUser({ subscription: 'free' }),
+		false,
+		'🚨 isAdminUser should return false for non-admin users - check your guard logic',
 	)
 })
 
-await test('describeUser should describe admin users', () => {
-	const sampleAdmin = { permissions: ['read', 'write'] }
+await test('isRegularUser should identify regular users', () => {
 	assert.strictEqual(
-		solution.describeUser(sampleAdmin),
+		solution.isRegularUser({ subscription: 'premium' }),
+		true,
+		'🚨 isRegularUser should return true for regular user shape - check your subscription check',
+	)
+	assert.strictEqual(
+		solution.isRegularUser({ guestCode: 'G-1' }),
+		false,
+		'🚨 isRegularUser should return false for non-regular users - check your guard logic',
+	)
+})
+
+await test('isGuestUser should identify guest users', () => {
+	assert.strictEqual(
+		solution.isGuestUser({ guestCode: 'G-1' }),
+		true,
+		'🚨 isGuestUser should return true for guest user shape - check your guestCode check',
+	)
+	assert.strictEqual(
+		solution.isGuestUser({ permissions: [] }),
+		false,
+		'🚨 isGuestUser should return false for non-guest users - check your guard logic',
+	)
+})
+
+await test('describeUser should use type guards for descriptions', () => {
+	assert.strictEqual(
+		solution.describeUser({ permissions: ['read', 'write'] }),
 		'Admin with 2 permissions',
-		'🚨 describeUser should format admin users with permission count - check your property-based narrowing',
+		'🚨 describeUser should describe admins using permission count',
 	)
-})
-
-await test('describeUser should describe regular users', () => {
-	const freeUser = { subscription: 'free' as const }
 	assert.strictEqual(
-		solution.describeUser(freeUser),
+		solution.describeUser({ subscription: 'free' }),
 		'Regular user (free)',
-		'🚨 describeUser should format regular users with subscription - check your property-based narrowing',
+		'🚨 describeUser should describe regular users with subscription',
 	)
-	const premiumUser = {
-		subscription: 'premium' as const,
-	}
 	assert.strictEqual(
-		solution.describeUser(premiumUser),
-		'Regular user (premium)',
-		'🚨 describeUser should format premium users correctly - check your property-based narrowing',
-	)
-})
-
-await test('describeUser should describe guest users', () => {
-	const guest = { guestCode: 'G-001' }
-	assert.strictEqual(
-		solution.describeUser(guest),
+		solution.describeUser({ guestCode: 'guest-1' }),
 		'Guest user',
-		'🚨 describeUser should format guest users - check your property-based narrowing',
-	)
-})
-
-await test('TextInput type should accept string or string array', () => {
-	const stringInput = 'test'
-	const arrayInput = ['test', 'array']
-	assert.strictEqual(
-		typeof stringInput,
-		'string',
-		'🚨 stringInput should be type "string" - verify your TextInput union type accepts strings',
-	)
-	assert.ok(
-		Array.isArray(arrayInput),
-		'🚨 arrayInput should be an array - verify your TextInput union type accepts string arrays',
+		'🚨 describeUser should describe guest users correctly',
 	)
 })

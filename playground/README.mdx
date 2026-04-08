@@ -1,33 +1,38 @@
-# Narrowing
+# Type Guards
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/narrowing" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/type-guards" />
 
-👨‍💼 When you have a union type, TypeScript needs you to narrow it down before
-accessing type-specific properties.
+👨‍💼 We keep writing the same checks to narrow our union types. Let's extract
+those checks into reusable **type guard** functions.
+
+In functional programming, these are called **predicates**—functions that test
+something and return true or false.
+
+TypeScript type guards use the special `is` return type to tell the compiler
+what type a value is when the predicate returns `true`:
 
 ```ts
-function process(value: string | Array<string>) {
-	// Can't call .length—both have it, but .join is only on arrays
-	if (Array.isArray(value)) {
-		console.log(value.join(', ')) // ✅ Array methods available
+type Cat = { meow(): void }
+type Dog = { bark(): void }
+type Pet = Cat | Dog
+
+function isCat(pet: Pet): pet is Cat {
+	return 'meow' in pet
+}
+
+function speak(pet: Pet) {
+	if (isCat(pet)) {
+		pet.meow() // ✅ TypeScript knows it's a Cat
 	} else {
-		console.log(value.toUpperCase()) // ✅ String methods available
+		pet.bark() // ✅ TypeScript knows it's a Dog
 	}
 }
 ```
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Write a function that handles `string | Array<string>`
-2. Write a function that handles objects with different shapes
-3. Use the `in` operator to check for properties
+1. Create type guards for `TextInput` and use them in `normalizeText`
+2. Create type guards for each `User` variant
+3. Use the type guards to implement `describeUser`
 
-📜 [TypeScript Handbook - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
-
-📜 [MDN - typeof operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
-
-📜 [MDN - instanceof operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof)
-
-📜 [TypeScript Handbook - in operator](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-in-operator-narrowing)
-
-📜 [`Array.isArray`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray)
+📜 [TypeScript Handbook - Type Guards](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates)

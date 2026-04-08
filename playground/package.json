@@ -1,5 +1,5 @@
 {
-  "name": "exercises_02.union-types_02.problem.narrowing",
+  "name": "exercises_02.union-types_03.problem.type-guards",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

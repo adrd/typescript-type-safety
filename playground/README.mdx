@@ -1,26 +1,14 @@
-# Type Composition
+# Record Types
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/1-type-aliases/composition" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/1-type-aliases/record-type" />
 
-👨‍💼 Type aliases can reference other type aliases, letting you build complex
-types from simpler ones. This creates a vocabulary for your domain.
-
-```ts
-type Name = string
-type Age = number
-type User = { name: Name; age: Age }
-```
-
-Using type aliases for primitives adds **semantic meaning**. Instead of seeing
-`string` everywhere, you see `Email`, `ID`, or `Timestamp`—making code
-self-documenting.
+👨‍💼 We need a lookup table by ID and a count for each role. A `Record` type
+gives us a clean way to describe those object shapes.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create primitive type aliases for IDs, timestamps, and emails
-2. Create `User` and `Post` types that use these building blocks
-3. Create `userSample` and `postSample` values and export them (tests will import them by name)
+1. Create a `UsersById` type using `Record`
+2. Create a `RoleCounts` type using `Record`
+3. Create objects that match those types
 
-💰 Compose larger types from your primitive aliases.
-
-📜 [TypeScript Handbook - Type Aliases](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)
+📜 [TypeScript Handbook - Record](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)

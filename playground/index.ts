@@ -1,57 +1,41 @@
-// Composing Types from Building Blocks
+// Record Types
+// Building lookup tables with type aliases
 
-// 🐨 Create primitive type aliases named `ID`, `Timestamp`, and `Email`.
-type ID = string
-type Timestamp = number
-type Email = string
-
-// 🐨 Create a `User` type that uses those primitives for:
-// - id
-// - createdAt
-// - updatedAt
-// - email
-// and includes a `name` string field.
 type User = {
-    id: ID,
-    createdAt: Timestamp,
-    updatedAt: Timestamp,
-    email: Email,
-    name: string
+	id: string
+	name: string
+	role: string
 }
 
-// 🐨 Create a `Post` type that uses those primitives for:
-// - id
-// - createdAt
-// - updatedAt
-// - authorId
-// and includes `title` and `content` string fields.
-type Post = {
-    id: ID,
-    createdAt: Timestamp,
-    updatedAt: Timestamp,
-    authorId: ID,
-    title: string,
-    content: string
+const users: Array<User> = [
+	{ id: 'u1', name: 'Ava', role: 'admin' },
+	{ id: 'u2', name: 'Ben', role: 'member' },
+]
+
+// 🐨 Create a UsersById type using Record to map IDs to User
+// 🦺 Use string keys for IDs
+type UsersById = Record<string, User>
+
+// 🐨 Create a RoleCounts type using Record to map role strings to numbers
+// 🦺 Use string keys for the role names
+type RoleCounts = Record<string, number>
+
+// 🐨 Create a usersById object that matches UsersById
+const usersById: UsersById = {
+	u1: users[0],
+	u2: users[1],
 }
 
-// 🐨 Create a `userSample` and a `postSample` value that match your types.
-const userSample: User = {
-    id: 'u1',
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
-    email: 'alice@test.com',
-    name: 'Alice',
+console.log('Users by ID:', usersById)
+
+// 🐨 Create a roleCounts object that matches RoleCounts
+const roleCounts: RoleCounts = {
+	admin: 1,
+	member: 1,
 }
 
-const postSample: Post = {
-    id: 'post-1',
-    createdAt: 100_000,
-    updatedAt: 100_000,
-    authorId: 'user-1',
-    title: 'Title Test',
-    content: 'Content Test'
-}
+console.log('Role counts:', roleCounts)
 
-// 🐨 Export `userSample` and `postSample`. Tests will import these by name and
-// verify the fields have the expected types.
-export { userSample, postSample }
+// 🐨 Export `usersById` and `roleCounts`. Tests import these by name and check
+// that the values match your Record-based types.
+export { usersById, roleCounts }

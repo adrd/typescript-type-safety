@@ -1,14 +1,26 @@
-# Naming Types
+# Type Composition
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/1-type-aliases/naming-types" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/1-type-aliases/composition" />
 
-👨‍💼 Our codebase has the same object types written out multiple times. Let's
-clean it up with type aliases.
+👨‍💼 Type aliases can reference other type aliases, letting you build complex
+types from simpler ones. This creates a vocabulary for your domain.
+
+```ts
+type Name = string
+type Age = number
+type User = { name: Name; age: Age }
+```
+
+Using type aliases for primitives adds **semantic meaning**. Instead of seeing
+`string` everywhere, you see `Email`, `ID`, or `Timestamp`—making code
+self-documenting.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create a `User` type alias for the user object shape
-2. Create a `Product` type alias for the product object shape
-3. Use these types to annotate variables and function parameters
+1. Create primitive type aliases for IDs, timestamps, and emails
+2. Create `User` and `Post` types that use these building blocks
+3. Create `userSample` and `postSample` values and export them (tests will import them by name)
+
+💰 Compose larger types from your primitive aliases.
 
 📜 [TypeScript Handbook - Type Aliases](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)

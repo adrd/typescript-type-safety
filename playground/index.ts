@@ -1,76 +1,57 @@
-// Creating Reusable Type Aliases
+// Composing Types from Building Blocks
 
-// 🐨 Create a type alias `User` with:
-// - id: string
-// - name: string
-// - email: string
+// 🐨 Create primitive type aliases named `ID`, `Timestamp`, and `Email`.
+type ID = string
+type Timestamp = number
+type Email = string
+
+// 🐨 Create a `User` type that uses those primitives for:
+// - id
+// - createdAt
+// - updatedAt
+// - email
+// and includes a `name` string field.
 type User = {
-    id: string,
-    name: string,
-    email: string
+    id: ID,
+    createdAt: Timestamp,
+    updatedAt: Timestamp,
+    email: Email,
+    name: string
 }
 
-// 🐨 Create a `userSample` value using the User type
+// 🐨 Create a `Post` type that uses those primitives for:
+// - id
+// - createdAt
+// - updatedAt
+// - authorId
+// and includes `title` and `content` string fields.
+type Post = {
+    id: ID,
+    createdAt: Timestamp,
+    updatedAt: Timestamp,
+    authorId: ID,
+    title: string,
+    content: string
+}
+
+// 🐨 Create a `userSample` and a `postSample` value that match your types.
 const userSample: User = {
-	id: '1',
-	name: 'Test User',
-	email: 'test@example.com',
+    id: 'u1',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    email: 'alice@test.com',
+    name: 'Alice',
 }
 
-// 🐨 Create a function that takes a User and returns a greeting
-function greet(user: User): string {
-    return `Hello, ${user.name}!`
+const postSample: Post = {
+    id: 'post-1',
+    createdAt: 100_000,
+    updatedAt: 100_000,
+    authorId: 'user-1',
+    title: 'Title Test',
+    content: 'Content Test'
 }
 
-// 🐨 Create a type alias `Product` with:
-// - id: string
-// - name: string
-// - price: number
-// - inStock: boolean
-type Product = {
-    id: string,
-    name: string,
-    price: number,
-    inStock: boolean
-}
-
-// 🐨 Create a `productSample` value using the Product type
-const productSample: Product = {
-    id: "p1",
-    name: "Laptop",
-    price: 19.99,
-    inStock: true
-}
-
-// 🐨 Create a function that takes a Product and returns a formatted string
-function formatProduct(product: Product): string {
-	const status = product.inStock ? 'In Stock' : 'Out of Stock'
-	return `${product.name} - $${product.price} (${status})`
-}
-
-console.log(greet(userSample)) 
-console.log(formatProduct(productSample))
-
-// 🦉 Alternative: Inference-first approach with typeof
-// Instead of defining a type first, you can derive it from a value:
-//
-// const defaultUser = {
-//   id: '1',
-//   name: 'alice',
-//   email: 'alice@test.com',
-// } as const
-
-// type UserType = typeof defaultUser
-
-// const user: UserType = {
-//     id: '1',
-//     name: 'alice',
-//     email: 'alice@test.com'
-// }
-
-// This is especially useful when you have a canonical "default" or "example"
-// value. The type stays in sync with the value automatically!
-
-// 🐨 Export `greet`, `formatProduct`, `userSample`, and `productSample`. Tests
-// import these by name and will check their behavior and shapes.
-export { greet, formatProduct, userSample, productSample }
+// 🐨 Export `userSample` and `postSample`. Tests will import these by name and
+// verify the fields have the expected types.
+export { userSample, postSample }

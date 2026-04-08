@@ -2,20 +2,6 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('greet function is exported', () => {
-	assert.ok(
-		'greet' in solution,
-		'🚨 Make sure you export "greet" - add: export { greet, ... }',
-	)
-})
-
-await test('formatProduct function is exported', () => {
-	assert.ok(
-		'formatProduct' in solution,
-		'🚨 Make sure you export "formatProduct" - add: export { formatProduct, ... }',
-	)
-})
-
 await test('userSample is exported', () => {
 	assert.ok(
 		'userSample' in solution,
@@ -23,80 +9,59 @@ await test('userSample is exported', () => {
 	)
 })
 
-await test('productSample is exported', () => {
+await test('postSample is exported', () => {
 	assert.ok(
-		'productSample' in solution,
-		'🚨 Make sure you export "productSample" - add: export { productSample, ... }',
+		'postSample' in solution,
+		'🚨 Make sure you export "postSample" - add: export { postSample, ... }',
 	)
 })
 
-await test('greet function should work correctly', () => {
-	const alice = { id: '1', name: 'Alice', email: 'alice@example.com' }
-	assert.strictEqual(
-		solution.greet(alice),
-		'Hello, Alice!',
-		'🚨 greet function should return "Hello, Alice!" - check your function implementation',
-	)
-})
-
-await test('formatProduct function should format products correctly', () => {
-	const laptop = { id: 'p1', name: 'Laptop', price: 999.99, inStock: true }
-	const outOfStockProduct = {
-		id: 'p2',
-		name: 'Mouse',
-		price: 29.99,
-		inStock: false,
-	}
-	const inStockResult = solution.formatProduct(laptop)
-	const outOfStockResult = solution.formatProduct(outOfStockProduct)
-
-	// Verify the result contains the product name, price, and stock status
-	assert.ok(
-		inStockResult.includes('Laptop') && inStockResult.includes('999.99'),
-		'🚨 formatProduct should include product name and price',
-	)
-	assert.ok(
-		outOfStockResult.includes('Mouse') && outOfStockResult.includes('29.99'),
-		'🚨 formatProduct should include product name and price',
-	)
-	// In-stock and out-of-stock should produce different results
-	assert.notStrictEqual(
-		inStockResult,
-		outOfStockResult.replace('Mouse', 'Laptop').replace('29.99', '999.99'),
-		'🚨 formatProduct should indicate stock status differently for in-stock vs out-of-stock products',
-	)
-})
-
-await test('User type should enforce correct structure', () => {
+await test('User type should have all required fields', () => {
 	assert.ok(
 		typeof solution.userSample.id === 'string',
 		'🚨 user.id should be a string - verify your User type definition',
 	)
 	assert.ok(
+		typeof solution.userSample.createdAt === 'number',
+		'🚨 user.createdAt should be a number (timestamp) - verify your User type definition',
+	)
+	assert.ok(
+		typeof solution.userSample.updatedAt === 'number',
+		'🚨 user.updatedAt should be a number (timestamp) - verify your User type definition',
+	)
+	assert.ok(
 		typeof solution.userSample.name === 'string',
-		'🚨 user.name should be a string - verify your User type definition',
+		'🚨 user.name should be a string - ensure User type includes name property',
 	)
 	assert.ok(
 		typeof solution.userSample.email === 'string',
-		'🚨 user.email should be a string - verify your User type definition',
+		'🚨 user.email should be a string - ensure User type includes email property',
 	)
 })
 
-await test('Product type should enforce correct structure', () => {
+await test('Post type should have all required fields', () => {
 	assert.ok(
-		typeof solution.productSample.id === 'string',
-		'🚨 product.id should be a string - verify your Product type definition',
+		typeof solution.postSample.id === 'string',
+		'🚨 post.id should be a string - verify your Post type definition',
 	)
 	assert.ok(
-		typeof solution.productSample.name === 'string',
-		'🚨 product.name should be a string - verify your Product type definition',
+		typeof solution.postSample.createdAt === 'number',
+		'🚨 post.createdAt should be a number (timestamp) - verify your Post type definition',
 	)
 	assert.ok(
-		typeof solution.productSample.price === 'number',
-		'🚨 product.price should be a number - verify your Product type definition',
+		typeof solution.postSample.updatedAt === 'number',
+		'🚨 post.updatedAt should be a number (timestamp) - verify your Post type definition',
 	)
 	assert.ok(
-		typeof solution.productSample.inStock === 'boolean',
-		'🚨 product.inStock should be a boolean - verify your Product type definition',
+		typeof solution.postSample.title === 'string',
+		'🚨 post.title should be a string - ensure Post type includes title property',
+	)
+	assert.ok(
+		typeof solution.postSample.content === 'string',
+		'🚨 post.content should be a string - ensure Post type includes content property',
+	)
+	assert.ok(
+		typeof solution.postSample.authorId === 'string',
+		'🚨 post.authorId should be a string - ensure Post type includes authorId property',
 	)
 })

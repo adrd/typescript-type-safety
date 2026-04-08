@@ -1,5 +1,5 @@
 {
-  "name": "exercises_01.type-aliases_01.problem.naming-types",
+  "name": "exercises_01.type-aliases_02.problem.composition",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

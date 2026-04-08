@@ -1,17 +1,19 @@
-# Preserve Literals
+# Single Source of Truth
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/3-literal-types/preserve-literals" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/3-literal-types/single-source-of-truth" />
 
-👨‍💼 We store role permissions in a configuration object. Without `as const`,
-TypeScript widens the booleans to `boolean`, which loses useful information.
+👨‍💼 We want a single source of truth for route names and paths without enums.
+Using `as const` lets us derive types directly from the runtime object.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Add `as const` to the `roles` object
-2. Create a `Role` type using `keyof typeof roles`
-3. Fix the `adminCanDelete` assignment
-4. Implement `canDeleteUsers` using the `roles` data
+1. Add `as const` to the `routes` object
+2. Create `RouteName` and `RoutePath` types from the object
+3. Fix the `defaultRoute` assignment
+4. Implement `getRoutePath` to return the route path for a given name
 
-💰 `as const` preserves `true` and `false` as literal types, not just `boolean`.
+💰 `keyof typeof` gives you the keys; indexed access gives you the values.
 
-📜 [TypeScript Handbook - Literal Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types)
+📜 [TypeScript Handbook - `typeof` Type Operator](https://www.typescriptlang.org/docs/handbook/2/typeof-types.html)
+
+📜 [TypeScript Handbook - The `keyof` Type Operator](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html)

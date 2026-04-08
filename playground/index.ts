@@ -1,34 +1,38 @@
-const roles = {
-	admin: {
-		canDeleteUsers: true,
-		canBanUsers: true,
-	}, 
-	// as const,
-	editor: {
-		canDeleteUsers: false,
-		canBanUsers: true,
-	},
-	viewer: {
-		canDeleteUsers: false,
-		canBanUsers: false,
-	},
+const routes = {
+	home: '/',
+	login: '/login',
+	settings: '/settings',
 } as const
 
-// 🐨 Create a `Role` type from the keys of `roles`
-console.log(typeof roles)
-type Role = keyof typeof roles // "admin" | "editor" | "viewer"
- 
-// 🐨 Add `as const` to the `roles` object so this becomes `true`
-const adminCanDelete: true = roles.admin.canDeleteUsers
+// 🐨 Create a `RouteName` type using `keyof typeof routes`
+type RouteName = keyof typeof routes
 
-// 🐨 Implement `canDeleteUsers` to return whether a role can delete users
-function canDeleteUsers(role: Role) {
-	return roles[role].canDeleteUsers
+// 🐨 Create a `RoutePath` type from the values of `routes`
+type RoutePath = typeof routes[RouteName]
+// or 
+// type RoutePath = (typeof routes)[RouteName] 
+
+// Array example
+const locales = ['en-US', 'es-ES', 'fr-FR'] as const
+type Locale = (typeof locales)[number]
+
+function formatLocale(locale: Locale) {
+	return locale.toLowerCase()
 }
 
-console.log(canDeleteUsers("admin"))
-console.log(canDeleteUsers("editor"))
-console.log(canDeleteUsers("viewer"))
+console.log(formatLocale("fr-FR"))
 
-// 🐨 Export `roles`, `adminCanDelete`, and `canDeleteUsers` for tests.
-export { roles, adminCanDelete, canDeleteUsers }
+// 🐨 Add `as const` so this stays the literal '/'
+const defaultRoute: '/' = routes.home
+
+// 🐨 Implement `getRoutePath` to return the path for a route name
+function getRoutePath(name: RouteName) {
+	return routes[name]
+}
+
+console.log(getRoutePath("home"))
+console.log(getRoutePath("login"))
+console.log(getRoutePath("settings"))
+
+// 🐨 Export `routes`, `defaultRoute`, and `getRoutePath` for tests.
+export { routes, defaultRoute, getRoutePath }

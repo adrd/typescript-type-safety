@@ -1,5 +1,5 @@
 {
-  "name": "exercises_03.literal-types_01.problem.preserve-literals",
+  "name": "exercises_03.literal-types_02.problem.single-source-of-truth",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

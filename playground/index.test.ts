@@ -2,41 +2,41 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('roles is exported', () => {
+await test('routes is exported', () => {
 	assert.ok(
-		'roles' in solution,
-		'🚨 Make sure you export "roles" - add: export { roles, ... }',
+		'routes' in solution,
+		'🚨 Make sure you export "routes" - add: export { routes, ... }',
 	)
 })
 
-await test('adminCanDelete is exported', () => {
+await test('defaultRoute is exported', () => {
 	assert.ok(
-		'adminCanDelete' in solution,
-		'🚨 Make sure you export "adminCanDelete" - add: export { adminCanDelete, ... }',
+		'defaultRoute' in solution,
+		'🚨 Make sure you export "defaultRoute" - add: export { defaultRoute, ... }',
 	)
 })
 
-await test('canDeleteUsers is exported', () => {
+await test('getRoutePath is exported', () => {
 	assert.ok(
-		'canDeleteUsers' in solution,
-		'🚨 Make sure you export "canDeleteUsers" - add: export { canDeleteUsers, ... }',
+		'getRoutePath' in solution,
+		'🚨 Make sure you export "getRoutePath" - add: export { getRoutePath, ... }',
 	)
 })
 
-await test('canDeleteUsers reports permissions', () => {
+await test('getRoutePath returns the expected path', () => {
 	assert.strictEqual(
-		solution.canDeleteUsers('admin'),
-		true,
-		'🚨 admin should be able to delete users',
+		solution.getRoutePath('home'),
+		'/',
+		'🚨 getRoutePath should return the "/" path for home',
 	)
 	assert.strictEqual(
-		solution.canDeleteUsers('editor'),
-		false,
-		'🚨 editor should not be able to delete users',
+		solution.getRoutePath('login'),
+		'/login',
+		'🚨 getRoutePath should return "/login" for login',
 	)
 	assert.strictEqual(
-		solution.canDeleteUsers('viewer'),
-		false,
-		'🚨 viewer should not be able to delete users',
+		solution.getRoutePath('settings'),
+		'/settings',
+		'🚨 getRoutePath should return "/settings" for settings',
 	)
 })

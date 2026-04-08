@@ -1,74 +1,99 @@
-// Type Guards (Predicate Functions)
+// Discriminated Unions Pattern
 
-export type TextInput = string | Array<string>
-
-// 🐨 Create a type guard `isStringArray` that checks if a value is an array of strings
-// 💰 Use Array.isArray and verify each item is a string
-function isStringArray(value: unknown): value is Array<string> {
-    if (Array.isArray(value) && value.every(item => typeof item === "string")) {
-        return true
-    }
-
-    return false
+// 🐨 Create discriminated union types for API response states:
+// - Loading: status "loading"
+// - Success: status "success" with data: Array<string>
+// - Error: status "error" with error: string
+// 💰 Replace the placeholder ApiState with a real discriminated union
+type LoadingState = {
+    status: "loading"
 }
 
-// 🐨 update this function to use the type guard
-function normalizeText(input: TextInput) {
-	if (isStringArray(input)) {
-		return input.join(' ').trim()
+type SuccessState = {
+    status: "success",
+    data: Array<string>
+}
+
+type ErrorState = {
+    status: "error"
+    error: string
+}
+
+type ApiState = LoadingState | SuccessState | ErrorState
+
+const loadingState: ApiState = { status: 'loading' }
+console.log(renderState(loadingState))
+const successState: ApiState = { status: 'success', data: ['a', 'b'] }
+console.log(renderState(successState))
+const errorState: ApiState = { status: 'error', error: 'Network error' }
+console.log(renderState(errorState))
+
+function renderState(state: ApiState): string {
+	switch (state.status) {
+		case 'loading': {
+			return 'Loading...'
+        }
+		case 'success': {
+			return `Loaded ${state.data.length} items`
+        }
+		case 'error': {
+			return `Error: ${state.error}`
+        }
+		default: {
+			const _exhaustive: never = state
+			return _exhaustive
+		}
 	}
-
-	return input.trim()
 }
 
-// Different user types
-type AdminUser = { permissions: Array<string> }
-type RegularUser = { subscription: 'free' | 'premium' }
-type GuestUser = { guestCode: string }
-
-export type User = AdminUser | RegularUser | GuestUser
-
-// 🐨 Create type guards:
-// - `isAdminUser` (permissions array)
-// - `isRegularUser` (subscription string)
-// - `isGuestUser` (guestCode string)
-// 💰 These should return `value is ...` so TypeScript narrows
-function isAdminUser(value: unknown): value is AdminUser {
-    if (typeof value === 'object' && value !== null && 'permissions' in value &&
-        Array.isArray((value as AdminUser).permissions) &&
-        (value as AdminUser).permissions.every(
-			(permission) => typeof permission === 'string',
-		)
-    )
-        return true
-
-    return false
+// 🐨 Create a discriminated union for payment methods:
+// - Credit card: type "credit_card" with last4 and expiry strings
+// - PayPal: type "paypal" with email string
+// - Bank transfer: type "bank" with accountNumber string
+// 💰 Replace the placeholder PaymentMethod with a real discriminated union
+type CreditCard = {
+    type: "credit_card",
+    last4: string,
+    expiry: string
 }
 
-function isRegularUser(value: unknown): value is RegularUser {
-    return (typeof value === 'object' && value !== null && 'subscription' in value &&
-            ((value as RegularUser).subscription === 'free' ||
-			    (value as RegularUser).subscription === 'premium'))
+type PayPal = {
+    type: "paypal",
+    email: string
 }
 
-function isGuestUser(value: unknown): value is GuestUser {
-    return (typeof value === 'object' && value !== null && 'guestCode' in value &&
-            typeof (value as GuestUser).guestCode === 'string')
+type BankTransfer = {
+    type: "bank",
+    accountNumber: string
 }
 
-// 🐨 update this function to use the type guards
-function describeUser(user: User) {
-	if (isAdminUser(user)) {
-		return `Admin with ${user.permissions.length} permissions`
+type PaymentMethod = CreditCard | PayPal | BankTransfer
+
+const card: PaymentMethod = { type: 'credit_card', last4: '1234', expiry: '12/25' }
+console.log(describePayment(card))
+const paypal: PaymentMethod = { type: 'paypal', email: 'me@example.com' }
+console.log(describePayment(paypal))
+const bank: PaymentMethod = { type: 'bank', accountNumber: '000123' }
+console.log(describePayment(bank))
+
+function describePayment(method: PaymentMethod): string {
+	switch (method.type) {
+		case 'credit_card': {
+			return `Card ending in ${method.last4} (exp: ${method.expiry})`
+        }
+		case 'paypal': {
+			return `PayPal: ${method.email}`
+        }
+		case 'bank': {
+			return `Bank account: ${method.accountNumber}`
+        }
+		default: {
+			const _exhaustive: never = method
+			return _exhaustive
+		}
 	}
-    
-	if (isRegularUser(user)) {
-		return `Regular user (${user.subscription})`
-	}
-
-	return 'Guest user'
 }
 
-// 🐨 Export `isStringArray`, `normalizeText`, `isAdminUser`, `isRegularUser`,
-// `isGuestUser`, and `describeUser`. Tests import these by name and check behavior.
-export { isStringArray, normalizeText, isAdminUser, isRegularUser, isGuestUser, describeUser }
+// 🐨 Export `renderState` and `describePayment`. Tests import these by name and
+// check the output for each union variant.
+export { renderState, describePayment }

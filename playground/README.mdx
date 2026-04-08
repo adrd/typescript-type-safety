@@ -1,38 +1,25 @@
-# Type Guards
+# Discriminated Unions
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/type-guards" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/discriminated-unions" />
 
-👨‍💼 We keep writing the same checks to narrow our union types. Let's extract
-those checks into reusable **type guard** functions.
-
-In functional programming, these are called **predicates**—functions that test
-something and return true or false.
-
-TypeScript type guards use the special `is` return type to tell the compiler
-what type a value is when the predicate returns `true`:
+👨‍💼 Discriminated unions (also called "tagged unions" or "algebraic data types")
+are a pattern where each type in a union has a common "discriminant" property
+with a literal type value.
 
 ```ts
-type Cat = { meow(): void }
-type Dog = { bark(): void }
-type Pet = Cat | Dog
-
-function isCat(pet: Pet): pet is Cat {
-	return 'meow' in pet
-}
-
-function speak(pet: Pet) {
-	if (isCat(pet)) {
-		pet.meow() // ✅ TypeScript knows it's a Cat
-	} else {
-		pet.bark() // ✅ TypeScript knows it's a Dog
-	}
-}
+type Circle = { kind: 'circle'; radius: number }
+type Rectangle = { kind: 'rectangle'; width: number; height: number }
+type Shape = Circle | Rectangle
 ```
+
+The `kind` property lets TypeScript narrow the type automatically. This is how
+you **make invalid states unrepresentable**—the type system ensures you can only
+create valid combinations.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create type guards for `TextInput` and use them in `normalizeText`
-2. Create type guards for each `User` variant
-3. Use the type guards to implement `describeUser`
+1. Create discriminated unions for API responses
+2. Create discriminated unions for payment methods
+3. Handle all cases with exhaustiveness checking
 
-📜 [TypeScript Handbook - Type Guards](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates)
+📜 [TypeScript Handbook - Discriminated Unions](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions)

@@ -2,126 +2,94 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('type guard helpers are exported', () => {
+await test('renderState is exported', () => {
 	assert.ok(
-		'isStringArray' in solution,
-		'🚨 Make sure you export "isStringArray" - add: export { isStringArray, ... }',
+		'renderState' in solution,
+		'🚨 Make sure you export "renderState" - add: export { renderState, ... }',
 	)
+})
+
+await test('describePayment is exported', () => {
 	assert.ok(
-		'isAdminUser' in solution,
-		'🚨 Make sure you export "isAdminUser" - add: export { isAdminUser, ... }',
-	)
-	assert.ok(
-		'isRegularUser' in solution,
-		'🚨 Make sure you export "isRegularUser" - add: export { isRegularUser, ... }',
-	)
-	assert.ok(
-		'isGuestUser' in solution,
-		'🚨 Make sure you export "isGuestUser" - add: export { isGuestUser, ... }',
+		'describePayment' in solution,
+		'🚨 Make sure you export "describePayment" - add: export { describePayment, ... }',
 	)
 })
 
-await test('normalizeText is exported', () => {
-	assert.ok(
-		'normalizeText' in solution,
-		'🚨 Make sure you export "normalizeText" - add: export { normalizeText, ... }',
+await test('renderState should handle loading state', () => {
+	assert.strictEqual(
+		solution.renderState({ status: 'loading' }),
+		'Loading...',
+		'🚨 renderState should return "Loading..." for loading state - check your discriminated union narrowing',
 	)
 })
 
-await test('describeUser is exported', () => {
-	assert.ok(
-		'describeUser' in solution,
-		'🚨 Make sure you export "describeUser" - add: export { describeUser, ... }',
+await test('renderState should handle success state', () => {
+	assert.strictEqual(
+		solution.renderState({ status: 'success', data: ['a', 'b', 'c'] }),
+		'Loaded 3 items',
+		'🚨 renderState should return item count for success state - check your discriminated union narrowing',
+	)
+	assert.strictEqual(
+		solution.renderState({ status: 'success', data: [] }),
+		'Loaded 0 items',
+		'🚨 renderState should handle empty data arrays - check your discriminated union narrowing',
 	)
 })
 
-await test('isStringArray should detect string arrays', () => {
+await test('renderState should handle error state', () => {
 	assert.strictEqual(
-		solution.isStringArray(['hello', 'world']),
-		true,
-		'🚨 isStringArray should return true for string arrays - check your Array.isArray and item checks',
-	)
-	assert.strictEqual(
-		solution.isStringArray('hello'),
-		false,
-		'🚨 isStringArray should return false for strings - check your array check',
-	)
-	assert.strictEqual(
-		solution.isStringArray([1, 2, 3]),
-		false,
-		'🚨 isStringArray should return false for non-string arrays - verify item type checks',
+		solution.renderState({ status: 'error', error: 'Network failed' }),
+		'Error: Network failed',
+		'🚨 renderState should return error message for error state - check your discriminated union narrowing',
 	)
 })
 
-await test('normalizeText should trim string input', () => {
+await test('describePayment should describe credit cards', () => {
+	const card = { type: 'credit_card' as const, last4: '4242', expiry: '12/25' }
 	assert.strictEqual(
-		solution.normalizeText('  hello  '),
-		'hello',
-		'🚨 normalizeText should trim strings - check your string branch',
+		solution.describePayment(card),
+		'Card ending in 4242 (exp: 12/25)',
+		'🚨 describePayment should format credit cards correctly - check your discriminated union narrowing',
 	)
 })
 
-await test('normalizeText should join array input', () => {
+await test('describePayment should describe PayPal', () => {
+	const paypal = { type: 'paypal' as const, email: 'user@example.com' }
 	assert.strictEqual(
-		solution.normalizeText(['hello', 'world']),
-		'hello world',
-		'🚨 normalizeText should join array elements with spaces - check your array branch',
+		solution.describePayment(paypal),
+		'PayPal: user@example.com',
+		'🚨 describePayment should format PayPal payments correctly - check your discriminated union narrowing',
 	)
 })
 
-await test('isAdminUser should identify admin users', () => {
+await test('describePayment should describe bank transfers', () => {
+	const bank = { type: 'bank' as const, accountNumber: '123456789' }
 	assert.strictEqual(
-		solution.isAdminUser({ permissions: ['read', 'write'] }),
-		true,
-		'🚨 isAdminUser should return true for admin shape - check your permissions check',
-	)
-	assert.strictEqual(
-		solution.isAdminUser({ subscription: 'free' }),
-		false,
-		'🚨 isAdminUser should return false for non-admin users - check your guard logic',
+		solution.describePayment(bank),
+		'Bank account: 123456789',
+		'🚨 describePayment should format bank transfers correctly - check your discriminated union narrowing',
 	)
 })
 
-await test('isRegularUser should identify regular users', () => {
+await test('ApiState should be a discriminated union', () => {
+	const loading = { status: 'loading' as const }
+	const success = { status: 'success' as const, data: [] }
+	const error = { status: 'error' as const, error: 'test' }
+	const apiStateStatuses = [loading.status, success.status, error.status]
 	assert.strictEqual(
-		solution.isRegularUser({ subscription: 'premium' }),
-		true,
-		'🚨 isRegularUser should return true for regular user shape - check your subscription check',
+		apiStateStatuses[0],
+		'loading',
+		'🚨 loading.status should be "loading" - verify your ApiState discriminated union',
 	)
 	assert.strictEqual(
-		solution.isRegularUser({ guestCode: 'G-1' }),
-		false,
-		'🚨 isRegularUser should return false for non-regular users - check your guard logic',
-	)
-})
-
-await test('isGuestUser should identify guest users', () => {
-	assert.strictEqual(
-		solution.isGuestUser({ guestCode: 'G-1' }),
-		true,
-		'🚨 isGuestUser should return true for guest user shape - check your guestCode check',
+		apiStateStatuses[1],
+		'success',
+		'🚨 success.status should be "success" - verify your ApiState discriminated union',
 	)
 	assert.strictEqual(
-		solution.isGuestUser({ permissions: [] }),
-		false,
-		'🚨 isGuestUser should return false for non-guest users - check your guard logic',
-	)
-})
-
-await test('describeUser should use type guards for descriptions', () => {
-	assert.strictEqual(
-		solution.describeUser({ permissions: ['read', 'write'] }),
-		'Admin with 2 permissions',
-		'🚨 describeUser should describe admins using permission count',
-	)
-	assert.strictEqual(
-		solution.describeUser({ subscription: 'free' }),
-		'Regular user (free)',
-		'🚨 describeUser should describe regular users with subscription',
-	)
-	assert.strictEqual(
-		solution.describeUser({ guestCode: 'guest-1' }),
-		'Guest user',
-		'🚨 describeUser should describe guest users correctly',
+		apiStateStatuses[2],
+		'error',
+		'🚨 error.status should be "error" - verify your ApiState discriminated union',
 	)
 })

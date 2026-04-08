@@ -2,108 +2,110 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('formatId is exported', () => {
+await test('normalizeText is exported', () => {
 	assert.ok(
-		'formatId' in solution,
-		'🚨 Make sure you export "formatId" - add: export { formatId, ... }',
+		'normalizeText' in solution,
+		'🚨 Make sure you export "normalizeText" - add: export { normalizeText, ... }',
 	)
 })
 
-await test('processResult is exported', () => {
+await test('describeUser is exported', () => {
 	assert.ok(
-		'processResult' in solution,
-		'🚨 Make sure you export "processResult" - add: export { processResult, ... }',
+		'describeUser' in solution,
+		'🚨 Make sure you export "describeUser" - add: export { describeUser, ... }',
 	)
 })
 
-await test('formatId should format number IDs correctly', () => {
+await test('normalizeText should trim string input', () => {
 	assert.strictEqual(
-		solution.formatId(123),
-		'#123',
-		'🚨 formatId should format number IDs with "#" prefix - check your type narrowing logic',
+		solution.normalizeText('  hello  '),
+		'hello',
+		'🚨 normalizeText should trim whitespace from strings - check your type narrowing for strings',
 	)
 	assert.strictEqual(
-		solution.formatId(456),
-		'#456',
-		'🚨 formatId should format number IDs with "#" prefix - check your type narrowing logic',
+		solution.normalizeText('world'),
+		'world',
+		'🚨 normalizeText should return strings unchanged if no whitespace - check your type narrowing for strings',
 	)
 	assert.strictEqual(
-		solution.formatId(0),
-		'#0',
-		'🚨 formatId should format number IDs with "#" prefix even for 0 - check your type narrowing logic',
-	)
-})
-
-await test('formatId should return string IDs as-is', () => {
-	assert.strictEqual(
-		solution.formatId('abc'),
-		'abc',
-		'🚨 formatId should return string IDs unchanged - check your type narrowing logic',
-	)
-	assert.strictEqual(
-		solution.formatId('user-123'),
-		'user-123',
-		'🚨 formatId should return string IDs unchanged - check your type narrowing logic',
-	)
-	assert.strictEqual(
-		solution.formatId(''),
-		'',
-		'🚨 formatId should return empty strings unchanged - check your type narrowing logic',
+		solution.normalizeText('  test  '),
+		'test',
+		'🚨 normalizeText should trim whitespace from strings - check your type narrowing for strings',
 	)
 })
 
-await test('processResult should handle string results', () => {
+await test('normalizeText should join array input', () => {
 	assert.strictEqual(
-		solution.processResult('Done!'),
-		'Success: Done!',
-		'🚨 processResult should handle string results without throwing - check your union type handling',
+		solution.normalizeText(['hello', 'world']),
+		'hello world',
+		'🚨 normalizeText should join array elements with spaces - check your type narrowing for arrays',
 	)
 	assert.strictEqual(
-		solution.processResult('Success'),
-		'Success: Success',
-		'🚨 processResult should handle string results without throwing - check your union type handling',
-	)
-})
-
-await test('processResult should handle Error results', () => {
-	const sampleError = new Error('Test error')
-	assert.strictEqual(
-		solution.processResult(sampleError),
-		'Error: Test error',
-		'🚨 processResult should handle Error results without throwing - check your union type handling',
+		solution.normalizeText(['a', 'b', 'c']),
+		'a b c',
+		'🚨 normalizeText should join multiple array elements - check your type narrowing for arrays',
 	)
 	assert.strictEqual(
-		solution.processResult(new Error('Another error')),
-		'Error: Another error',
-		'🚨 processResult should handle Error results without throwing - check your union type handling',
+		solution.normalizeText(['single']),
+		'single',
+		'🚨 normalizeText should handle single-element arrays - check your type narrowing for arrays',
 	)
 })
 
-await test('ID type should accept string or number', () => {
-	const stringId = 'test-id'
-	const numberId = 123
+await test('normalizeText should handle array with spaces', () => {
+	// The function joins with space and then trims the result
 	assert.strictEqual(
-		typeof stringId,
+		solution.normalizeText(['  hello  ', '  world  ']),
+		'hello     world',
+		'🚨 normalizeText should join array elements before trimming - check your array handling logic',
+	)
+})
+
+await test('describeUser should describe admin users', () => {
+	const sampleAdmin = { permissions: ['read', 'write'] }
+	assert.strictEqual(
+		solution.describeUser(sampleAdmin),
+		'Admin with 2 permissions',
+		'🚨 describeUser should format admin users with permission count - check your property-based narrowing',
+	)
+})
+
+await test('describeUser should describe regular users', () => {
+	const freeUser = { subscription: 'free' as const }
+	assert.strictEqual(
+		solution.describeUser(freeUser),
+		'Regular user (free)',
+		'🚨 describeUser should format regular users with subscription - check your property-based narrowing',
+	)
+	const premiumUser = {
+		subscription: 'premium' as const,
+	}
+	assert.strictEqual(
+		solution.describeUser(premiumUser),
+		'Regular user (premium)',
+		'🚨 describeUser should format premium users correctly - check your property-based narrowing',
+	)
+})
+
+await test('describeUser should describe guest users', () => {
+	const guest = { guestCode: 'G-001' }
+	assert.strictEqual(
+		solution.describeUser(guest),
+		'Guest user',
+		'🚨 describeUser should format guest users - check your property-based narrowing',
+	)
+})
+
+await test('TextInput type should accept string or string array', () => {
+	const stringInput = 'test'
+	const arrayInput = ['test', 'array']
+	assert.strictEqual(
+		typeof stringInput,
 		'string',
-		'🚨 stringId should be type "string" - verify your ID union type accepts strings',
-	)
-	assert.strictEqual(
-		typeof numberId,
-		'number',
-		'🚨 numberId should be type "number" - verify your ID union type accepts numbers',
-	)
-})
-
-await test('Result type should accept string or Error', () => {
-	const stringResult = 'success'
-	const sampleError = new Error('Test error')
-	assert.strictEqual(
-		typeof stringResult,
-		'string',
-		'🚨 stringResult should be type "string" - verify your Result union type accepts strings',
+		'🚨 stringInput should be type "string" - verify your TextInput union type accepts strings',
 	)
 	assert.ok(
-		sampleError instanceof Error,
-		'🚨 errorResult should be an Error instance - verify your Result union type accepts Error',
+		Array.isArray(arrayInput),
+		'🚨 arrayInput should be an array - verify your TextInput union type accepts string arrays',
 	)
 })

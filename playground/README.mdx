@@ -1,24 +1,33 @@
-# Multiple Types
+# Narrowing
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/multiple-types" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/2-union-types/narrowing" />
 
-👨‍💼 Sometimes a value can be one of several types. Union types let you express
-this.
+👨‍💼 When you have a union type, TypeScript needs you to narrow it down before
+accessing type-specific properties.
+
+```ts
+function process(value: string | Array<string>) {
+	// Can't call .length—both have it, but .join is only on arrays
+	if (Array.isArray(value)) {
+		console.log(value.join(', ')) // ✅ Array methods available
+	} else {
+		console.log(value.toUpperCase()) // ✅ String methods available
+	}
+}
+```
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create a type for values that can be string or number
-2. Create a type for IDs that can be string or number
-3. Write functions that handle union types
+1. Write a function that handles `string | Array<string>`
+2. Write a function that handles objects with different shapes
+3. Use the `in` operator to check for properties
 
-<callout-info>
-	`typeof` checks if a value is a string, number, boolean, or symbol. For
-	example, `typeof value === 'string'` returns true if value is a string.
-</callout-info>
+📜 [TypeScript Handbook - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
 
-<callout-info>
-	`instanceof` checks if an object was created from a particular class. For
-	example, `value instanceof Error` returns true if value is an Error object.
-</callout-info>
+📜 [MDN - typeof operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
 
-📜 [TypeScript Handbook - Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)
+📜 [MDN - instanceof operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof)
+
+📜 [TypeScript Handbook - in operator](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-in-operator-narrowing)
+
+📜 [`Array.isArray`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray)

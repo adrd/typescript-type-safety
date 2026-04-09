@@ -1,14 +1,31 @@
-# Escape Hatches
+# Generic Functions
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/5-any-vs-unknown/escape-hatches" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/6-generics/generic-functions" />
 
-👨‍💼 Sometimes you need to work with data whose type you don't know. Let's see
-how `any` and `unknown` differ.
+👨‍💼 We have utility functions that work with arrays, but they're limited to
+specific types. Let's make them generic so they work with any type.
+
+The syntax for generic functions:
+
+```ts
+function functionName<Value>(param: Value): Value {
+	return param
+}
+```
+
+The `<Value>` declares a **type parameter**. When you call the function,
+TypeScript infers (or you specify) what `Value` is:
+
+```ts
+identity<string>('hello') // Explicit: Value is string
+identity(42) // Inferred: Value is number
+```
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. See how `any` allows anything (dangerous!)
-2. See how `unknown` requires checks (safe!)
-3. Refactor `any` code to use `unknown`
+1. Create a generic `identity` function that returns its input
+2. Create a generic `last` function that returns the last array element
 
-📜 [TypeScript Handbook - Unknown](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown)
+💰 Use a type parameter to make the array function work with any type.
+
+📜 [TypeScript Handbook - Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)

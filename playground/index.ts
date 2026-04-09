@@ -1,36 +1,24 @@
-// Understanding any vs unknown
+// Generic Functions
 
-// Example of `any` - no type checking
-function dangerousProcess(value: any): string {
-	// These all compile but might crash at runtime!
-	return value.toUpperCase()
+// 🐨 Create a generic `identity` function
+// It takes a value of type Value and returns it
+function identity<Value>(value: Value): Value {
+	return value
 }
 
-console.log(dangerousProcess('example'))
-// console.log(dangerousProcess(123))
-
-// 🐨 Rewrite this function using `unknown` instead of `any`.
-// Handle string, number, and at least one other type safely.
-function safeProcess(value: unknown): string {
-	
-	if (typeof value === 'string') {
-		return value.toUpperCase()
-	}
-
-	
-	if (typeof value === 'number') {
-		return value.toFixed(2)
-	}
-
-	if (typeof value === 'boolean')
-		return value ? 'true' : 'false'
-
-	return String(value)
+// 🐨 Create a generic `last` function
+// Takes an array of Item, returns Item | undefined
+function last<Item>(array: Array<Item>): Item | undefined {
+	return array[array.length - 1]
 }
 
-console.log(safeProcess('example'))
-console.log(safeProcess(19.99))
-console.log(safeProcess(true))
+// Test your functions
+console.log(identity('hello')) // 'hello'
+console.log(identity(42)) // 42
+console.log(last([1, 2, 3])) // 3
+console.log(last(['a', 'b'])) // 'b'
+console.log(last<number>([])) // undefined
 
-// 🐨 Export `safeProcess`. Tests import it by name and check runtime behavior.
-export { safeProcess }
+// 🐨 Export `identity` and `last`. Tests import these by
+// name and check generic behavior.
+export { identity, last }

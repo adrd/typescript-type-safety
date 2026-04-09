@@ -2,76 +2,65 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('safeProcess is exported', () => {
+await test('identity is exported', () => {
 	assert.ok(
-		'safeProcess' in solution,
-		'🚨 Make sure you export "safeProcess" - add: export { safeProcess }',
+		'identity' in solution,
+		'🚨 Make sure you export "identity" - add: export { identity, ... }',
 	)
 })
 
-await test('safeProcess should handle string values', () => {
-	assert.strictEqual(
-		solution.safeProcess('hello'),
-		'HELLO',
-		'🚨 safeProcess should uppercase strings - check your type handling for string values',
-	)
-	assert.strictEqual(
-		solution.safeProcess('test'),
-		'TEST',
-		'🚨 safeProcess should uppercase strings - check your type handling for string values',
-	)
-	assert.strictEqual(
-		solution.safeProcess(''),
-		'',
-		'🚨 safeProcess should handle empty strings - check your type handling for string values',
+await test('last is exported', () => {
+	assert.ok(
+		'last' in solution,
+		'🚨 Make sure you export "last" - add: export { last, ... }',
 	)
 })
 
-await test('safeProcess should handle number values', () => {
+await test('identity should return the same value', () => {
 	assert.strictEqual(
-		solution.safeProcess(123),
-		'123.00',
-		'🚨 safeProcess should format numbers to 2 decimal places - check your type handling for number values',
+		solution.identity('hello'),
+		'hello',
+		'🚨 identity should return the same string value - check your generic function implementation',
 	)
 	assert.strictEqual(
-		solution.safeProcess(0),
-		'0.00',
-		'🚨 safeProcess should format zero correctly - check your type handling for number values',
+		solution.identity(42),
+		42,
+		'🚨 identity should return the same number value - check your generic function implementation',
 	)
 	assert.strictEqual(
-		solution.safeProcess(3.14159),
-		'3.14',
-		'🚨 safeProcess should round numbers to 2 decimal places - check your type handling for number values',
-	)
-})
-
-await test('safeProcess should handle boolean values', () => {
-	assert.strictEqual(
-		solution.safeProcess(true),
-		'true',
-		'🚨 safeProcess should convert booleans to strings - check your type handling for boolean values',
+		solution.identity(true),
+		true,
+		'🚨 identity should return the same boolean value - check your generic function implementation',
 	)
 	assert.strictEqual(
-		solution.safeProcess(false),
-		'false',
-		'🚨 safeProcess should convert booleans to strings - check your type handling for boolean values',
+		solution.identity(null),
+		null,
+		'🚨 identity should return the same null value - check your generic function implementation',
 	)
 })
 
-await test('safeProcess should handle other types', () => {
+await test('last should return last element of array', () => {
 	assert.strictEqual(
-		solution.safeProcess(null),
-		'null',
-		'🚨 safeProcess should convert null to string - check your type handling for null values',
+		solution.last([1, 2, 3]),
+		3,
+		'🚨 last should return the last number element - check your generic array function',
 	)
 	assert.strictEqual(
-		solution.safeProcess(undefined),
-		'undefined',
-		'🚨 safeProcess should convert undefined to string - check your type handling for undefined values',
+		solution.last(['a', 'b', 'c']),
+		'c',
+		'🚨 last should return the last string element - check your generic array function',
 	)
 	assert.strictEqual(
-		solution.safeProcess({}),
-		'[object Object]',
-		'🚨 safeProcess should convert objects to string representation - check your type handling for object values',
+		solution.last([true, false]),
+		false,
+		'🚨 last should return the last boolean element - check your generic array function',
+	)
+})
+
+await test('last should return undefined for empty array', () => {
+	assert.strictEqual(
+		solution.last([]),
+		undefined,
+		'🚨 last should return undefined for empty arrays - check your generic array function',
 	)
 })

@@ -1,5 +1,5 @@
 {
-  "name": "exercises_05.any-vs-unknown_01.problem.escape-hatches",
+  "name": "exercises_06.generics_01.problem.generic-functions",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

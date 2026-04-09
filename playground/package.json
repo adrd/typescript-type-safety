@@ -1,5 +1,5 @@
 {
-  "name": "exercises_07.interfaces_01.problem.object-shapes",
+  "name": "exercises_07.interfaces_02.problem.extending-interfaces",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

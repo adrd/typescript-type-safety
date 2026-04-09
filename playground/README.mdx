@@ -1,13 +1,27 @@
-# Object Shapes
+# Extending Interfaces
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/7-interfaces/object-shapes" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/7-interfaces/extending-interfaces" />
 
-👨‍💼 Let's create interfaces for our domain objects. Interfaces are the standard
-way to define object shapes in TypeScript.
+👨‍💼 Interfaces can extend other interfaces, inheriting their properties. This
+is cleaner than copying properties manually.
+
+```ts
+interface Animal {
+	name: string
+}
+
+interface Dog extends Animal {
+	breed: string
+}
+
+// Dog has both name and breed
+const dog: Dog = { name: 'Rex', breed: 'German Shepherd' }
+```
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create a `Product` interface with a union type property
-2. Create a function that accepts this interface
+1. Create a base `Entity` interface with common fields
+2. Extend it to create `User` and `Product` interfaces
+3. Use multiple inheritance with `extends A, B`
 
-📜 [TypeScript Handbook - Interfaces](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+📜 [TypeScript Handbook - Extending Types](https://www.typescriptlang.org/docs/handbook/2/objects.html#extending-types)

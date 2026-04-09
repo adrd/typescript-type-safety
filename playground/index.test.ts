@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('getProductSummary is exported', () => {
+await test('user is exported', () => {
 	assert.ok(
-		'getProductSummary' in solution,
-		'🚨 Make sure you export "getProductSummary" - add: export { getProductSummary, ... }',
+		'user' in solution,
+		'🚨 Make sure you export "user" - add: export { user, ... }',
 	)
 })
 
@@ -16,58 +16,96 @@ await test('product is exported', () => {
 	)
 })
 
-await test('productWithDesc is exported', () => {
+await test('log is exported', () => {
 	assert.ok(
-		'productWithDesc' in solution,
-		'🚨 Make sure you export "productWithDesc" - add: export { productWithDesc, ... }',
+		'log' in solution,
+		'🚨 Make sure you export "log" - add: export { log, ... }',
 	)
 })
 
-await test('getProductSummary should format products correctly', () => {
-	const noDescResult = solution.getProductSummary(solution.product)
-	const withDescResult = solution.getProductSummary(solution.productWithDesc)
-
-	// Results should include product name and price
+await test('entity is exported', () => {
 	assert.ok(
-		typeof noDescResult === 'string' && noDescResult.length > 0,
-		'🚨 getProductSummary should return a non-empty string',
-	)
-	assert.ok(
-		typeof withDescResult === 'string' && withDescResult.length > 0,
-		'🚨 getProductSummary should return a non-empty string',
-	)
-	// Results should be different when description is present vs absent
-	assert.notStrictEqual(
-		noDescResult,
-		withDescResult,
-		'🚨 getProductSummary should produce different output when description is present vs absent',
+		'entity' in solution,
+		'🚨 Make sure you export "entity" - add: export { entity, ... }',
 	)
 })
 
-await test('Product interface should include status union type', () => {
+await test('User should extend Entity interface', () => {
 	assert.ok(
-		solution.product.status === 'active' ||
-			solution.product.status === 'inactive' ||
-			solution.product.status === 'discontinued',
-		'🚨 product.status should be one of: "active", "inactive", or "discontinued" - verify your Product interface includes status property with union type',
+		typeof solution.user.id === 'string',
+		'🚨 user.id should be a string - ensure User extends Entity interface',
 	)
 	assert.ok(
-		solution.productWithDesc.status === 'active' ||
-			solution.productWithDesc.status === 'inactive' ||
-			solution.productWithDesc.status === 'discontinued',
-		'🚨 productWithDesc.status should be one of: "active", "inactive", or "discontinued" - verify your Product interface includes status property with union type',
+		typeof solution.user.name === 'string',
+		'🚨 user.name should be a string - ensure User interface includes name property',
+	)
+	assert.ok(
+		typeof solution.user.email === 'string',
+		'🚨 user.email should be a string - ensure User interface includes email property',
+	)
+	assert.ok(
+		solution.user.createdAt instanceof Date,
+		'🚨 user.createdAt should be a Date instance - ensure User extends Entity interface',
+	)
+	assert.ok(
+		solution.user.updatedAt instanceof Date,
+		'🚨 user.updatedAt should be a Date instance - ensure User extends Entity interface',
 	)
 })
 
-await test('Product interface should allow optional description', () => {
-	assert.strictEqual(
-		solution.product.description === undefined,
-		true,
-		'🚨 product.description should be undefined when not provided - verify description is optional in Product interface',
+await test('Product should extend Entity interface', () => {
+	assert.ok(
+		typeof solution.product.id === 'string',
+		'🚨 product.id should be a string - ensure Product extends Entity interface',
 	)
-	assert.strictEqual(
-		solution.productWithDesc.description,
-		'Has description',
-		'🚨 productWithDesc.description should be "Has description" when provided - verify description is optional in Product interface',
+	assert.ok(
+		typeof solution.product.name === 'string',
+		'🚨 product.name should be a string - ensure Product interface includes name property',
+	)
+	assert.ok(
+		typeof solution.product.price === 'number',
+		'🚨 product.price should be a number - ensure Product interface includes price property',
+	)
+	assert.ok(
+		solution.product.createdAt instanceof Date,
+		'🚨 product.createdAt should be a Date instance - ensure Product extends Entity interface',
+	)
+	assert.ok(
+		solution.product.updatedAt instanceof Date,
+		'🚨 product.updatedAt should be a Date instance - ensure Product extends Entity interface',
+	)
+})
+
+await test('AuditLog should have timestamps and action', () => {
+	assert.ok(
+		typeof solution.log.action === 'string',
+		'🚨 log.action should be a string - ensure AuditLog interface includes action property',
+	)
+	assert.ok(
+		typeof solution.log.userId === 'string',
+		'🚨 log.userId should be a string - ensure AuditLog interface includes userId property',
+	)
+	assert.ok(
+		solution.log.createdAt instanceof Date,
+		'🚨 log.createdAt should be a Date instance - ensure AuditLog extends Entity interface',
+	)
+	assert.ok(
+		solution.log.updatedAt instanceof Date,
+		'🚨 log.updatedAt should be a Date instance - ensure AuditLog extends Entity interface',
+	)
+})
+
+await test('Entity interface should have required fields', () => {
+	assert.ok(
+		typeof solution.entity.id === 'string',
+		'🚨 entity.id should be a string - verify your Entity interface definition',
+	)
+	assert.ok(
+		solution.entity.createdAt instanceof Date,
+		'🚨 entity.createdAt should be a Date instance - verify your Entity interface definition',
+	)
+	assert.ok(
+		solution.entity.updatedAt instanceof Date,
+		'🚨 entity.updatedAt should be a Date instance - verify your Entity interface definition',
 	)
 })

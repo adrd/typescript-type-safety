@@ -1,55 +1,31 @@
-// Order Management System
-// Using string enums for status values
+// Enum vs Union Types
+// Start with an enum, migrate to unions
 
-// 🐨 Create an enum `OrderStatus` with values:
-// - Pending = 'pending'
-// - Processing = 'processing'
-// - Shipped = 'shipped'
-// - Delivered = 'delivered'
-enum OrderStatus {
-	Pending = 'pending',
-	Processing = 'processing',
-	Shipped = 'shipped',
-	Delivered = 'delivered'
+// Enum approach
+enum LogLevel {
+	Debug = 'debug',
+	Info = 'info',
+	Warn = 'warn',
+	Error = 'error',
 }
 
-// 🐨 Create an order object with:
-// - id: string
-// - status: OrderStatus
-// - customerName: string
-const order = {
-	id: 'order-1',
-	status: OrderStatus.Pending,
-	customerName: 'Kent'
+function logWithEnum(level: LogLevel, message: string): void {
+	console.log(`[${level.toUpperCase()}] ${message}`)
 }
 
-console.log(order)
-
-// 🐨 Create a function `getStatusMessage` that takes an OrderStatus
-// and returns a user-friendly message
-function getStatusMessage(orderStatus: OrderStatus) {
-	switch (orderStatus) {
-		case OrderStatus.Pending: {
-			return 'Your order is pending confirmation'
-		}
-		case OrderStatus.Processing: {
-			return 'Your order is being processed'
-		}
-		case OrderStatus.Shipped: {
-			return 'Your order has been shipped!'
-		}
-		case OrderStatus.Delivered: {
-			return 'Your order has been delivered'
-		}
-	}
+// 🐨 Migrate the function above to use union types instead of the enum
+// Replace the LogLevel enum parameter with an inline union type
+// The function should accept: 'debug' | 'info' | 'warn' | 'error'
+// Name the new function `logWithUnion`
+function logWithUnion(level: 'debug' | 'info' | 'warn' | 'error', message: string): void {
+	console.log(`[${level.toUpperCase()}] ${message}`)
 }
 
-console.log(getStatusMessage(order.status))
+logWithUnion('info', 'App started')
+logWithUnion('error', 'Connection failed')
 
-// Update status and check again
-order.status = OrderStatus.Shipped
-console.log(getStatusMessage(order.status))
+// Type safety is preserved:
+// logWithUnion('unknown')  // ❌ Error
 
-// 🐨 Export `OrderStatus`, `order`, and `getStatusMessage`. Tests import these
-// by name and check the status message output.
-export { OrderStatus, order, getStatusMessage }
+// 🐨 Export `logWithUnion`. Tests import this by name and check log output.
+export { logWithUnion }

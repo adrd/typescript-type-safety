@@ -1,26 +1,21 @@
-# String Enums
+# Enum vs Union Types
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/8-enums/string-enums" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/8-enums/enum-vs-union" />
 
-👨‍💼 We're building an order management system. Orders go through different
-statuses, and we want type-safe status values.
+👨‍💼 You've already created enums. Now let's migrate them to union types which is
+the preferred approach in modern TypeScript.
 
-```ts
-enum OrderStatus {
-	Pending = 'pending',
-	Processing = 'processing',
-	Shipped = 'shipped',
-	Delivered = 'delivered',
-}
-```
+The code already has an enum-based logging function. Your task is to create a
+union-based version.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create an `OrderStatus` enum with the statuses above
-2. Create an order object that uses the enum
-3. Create a function that handles each status
+1. Create a new function `logWithUnion` that uses an inline union type instead
+   of the `LogLevel` enum
+2. The union type should be: `'debug' | 'info' | 'warn' | 'error'`
+3. Export both functions so we can compare them
 
-📜 [TypeScript Handbook - Enums](https://www.typescriptlang.org/docs/handbook/enums.html)
+📜 [TypeScript Handbook - Literal Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types)
 
 <callout-info>
 	If you see an "experimental transform-types" warning when running this step,

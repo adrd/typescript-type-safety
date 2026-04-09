@@ -1,19 +1,14 @@
-# Single Source of Truth
+# Combining Types
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/3-literal-types/single-source-of-truth" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/4-intersection-types/combining-types" />
 
-👨‍💼 We want a single source of truth for route names and paths without enums.
-Using `as const` lets us derive types directly from the runtime object.
+👨‍💼 Let's use intersection types to compose complex types from simpler building
+blocks.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Add `as const` to the `routes` object
-2. Create `RouteName` and `RoutePath` types from the object
-3. Fix the `defaultRoute` assignment
-4. Implement `getRoutePath` to return the route path for a given name
+1. Create base types for common properties
+2. Combine them with `&` to create entity types
+3. Use the combined types in functions
 
-💰 `keyof typeof` gives you the keys; indexed access gives you the values.
-
-📜 [TypeScript Handbook - `typeof` Type Operator](https://www.typescriptlang.org/docs/handbook/2/typeof-types.html)
-
-📜 [TypeScript Handbook - The `keyof` Type Operator](https://www.typescriptlang.org/docs/handbook/2/keyof-types.html)
+📜 [TypeScript Handbook - Intersection Types](https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types)

@@ -1,5 +1,5 @@
 {
-  "name": "exercises_03.literal-types_02.problem.single-source-of-truth",
+  "name": "exercises_04.intersection-types_01.problem.combining-types",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

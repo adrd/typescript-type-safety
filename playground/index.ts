@@ -1,79 +1,33 @@
-// Extending Interfaces
+// Declaration Merging
 
-// 🐨 Create a Timestamps interface with:
-// - createdAt: Date
-// - updatedAt: Date
-interface Timestamps {
-	createdAt: Date
-	updatedAt: Date
+// 🐨 Declare Config in the global scope using: declare global { interface Config { ... } }
+// 💰 This allows the interface to be merged across multiple files
+// - appName: string
+declare global {
+	interface Config {
+		appName: string
+	}
 }
 
-// 🐨 Create a base Entity interface that extends Timestamps with:
-// - id: string
-interface Entity extends Timestamps {
-	id: string
+// 🐨 Import the config-augment module to activate declaration merging
+// 💰 You'll need to use: import './config-augment.ts'
+import './config-augment.ts'
+
+// 🐨 Create a `config` object that satisfies the merged Config interface
+// (it should have appName, theme, and maxConnections)
+// 💰 The Config interface will be merged with properties from config-augment.ts
+const config: Config = {
+	appName: 'App-1',
+	theme: 'light',
+	maxConnections: 1
 }
 
-// 🐨 Create a User interface that extends Entity with:
-// - name: string
-// - email: string
-interface User extends Entity {
-	name: string,
-	email: string
+// 🐨 Create a `getTheme` function that takes a Config and returns its theme
+function getTheme(config: Config): "light" | "dark" {
+	return config.theme
 }
 
-// 🐨 Create a Product interface that extends Entity with:
-// - name: string
-// - price: number
-interface Product extends Entity {
-	name: string,
-	price: number
-}
+console.log(getTheme(config))
 
-// 🐨 Create an AuditLog interface that extends Timestamps with:
-// - action: string
-// - userId: string
-interface AuditLog extends Timestamps {
-	action: string,
-	userId: string
-}
-
-// 🐨 Create sample `user`, `product`, `log`, and `entity` values that match your
-// interfaces.
-const user: User = {
-	id: 'user-1',
-	createdAt: new Date(),
-	updatedAt: new Date(),
-	name: 'Alice',
-	email: 'alice@example.com',
-}
-
-const product: Product = {
-	id: 'prod-1',
-	createdAt: new Date(),
-	updatedAt: new Date(),
-	name: 'Widget',
-	price: 29.99,
-}
-
-const log: AuditLog = {
-	createdAt: new Date(),
-	updatedAt: new Date(),
-	action: 'USER_LOGIN',
-	userId: user.id,
-}
-
-const entity: Entity = {
-	id: 'test-id',
-	createdAt: new Date('2024-01-01T00:00:00.000Z'),
-	updatedAt: new Date('2024-01-02T00:00:00.000Z'),
-}
-
-console.log(user)
-console.log(product)
-console.log(log)
-console.log(entity)
-
-// 🐨 Export `user`, `product`, `log`, and `entity`. Tests import these by name
-// and check their shapes.
-export { user, product, log, entity }
+// 🐨 Export `config` and `getTheme`. Tests import these by name.
+export { config, getTheme }

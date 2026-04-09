@@ -1,5 +1,5 @@
 {
-  "name": "exercises_07.interfaces_02.problem.extending-interfaces",
+  "name": "exercises_07.interfaces_03.problem.declaration-merging",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

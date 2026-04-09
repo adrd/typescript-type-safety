@@ -1,67 +1,41 @@
-// Generic Types and Interfaces
+// Generic Constraints
 
-// 🐨 Create a LoadingState<Data> type that represents:
-// - { status: 'idle' }
-// - { status: 'loading' }
-// - { status: 'success', data: Data }
-// - { status: 'error', error: string }
-// 💰 Model all four states with a generic discriminated union
-// type LoadingState<Data = unknown> =
-// 	| { status: 'idle' }
-// 	| { status: 'loading' }
-// 	| { status: 'success'; data: Data }
-// 	| { status: 'error'; error: string }
-
-// or
-
-type IdleState = {
-	status: 'idle'
+// 🐨 Create a function `getId` that:
+// - Takes any object type with an `id: string` property
+// - Returns the id
+// 💰 Limit ItemWithId to objects with an id property
+function getId<ItemWithId extends { id: string }>(object: ItemWithId): string {
+	return object.id
 }
 
-type LoadState = {
-	status: 'loading'
+// 🐨 Create a function `getProperty` that:
+// - Takes an object ObjectType and a key Key (where Key is a key of ObjectType)
+// - Returns the value at that key with correct type
+// 💰 Make sure the return type matches the property type
+function getProperty<ObjectType, Key extends keyof ObjectType>(object: ObjectType, key: Key): ObjectType[Key] {
+	return object[key]
 }
 
-type SuccessState<Data> = {
-	status: 'success',
-	data: Data
-}
+const user = { id: '1', name: 'Alice', email: 'alice@example.com' }
+console.log(getId(user))                    // '1'
+console.log(getProperty(user, 'email'))     // 'alice@example.com'
 
-type ErrorState = {
-	status: 'error',
-	error: string
-}
-
-type LoadingState<Data = unknown> = IdleState | LoadState | SuccessState<Data> | ErrorState
-
-// 🐨 Create a function `createSuccess<Data>` that:
-// - takes data of type Data
-// - returns a LoadingState<Data> with status 'success'
-function createSuccess<Data>(data: Data): LoadingState<Data> {
-	const successState: SuccessState<Data> = {
-		status: 'success',
-		data
+// 🐨 Create a function `merge` that:
+// - Takes two objects of types Left and Right (both must be objects)
+// - Returns a merged object of type Left & Right
+// 💰 Both parameters should be objects
+function merge<Left extends object, Right extends object>(left: Left, right: Right): Left & Right {
+	const obj = {
+		...left,
+		...right
 	}
 
-	return successState;
+	return obj
 }
 
-// 🐨 Create a function `createError<Data>` that:
-// - takes an error message string
-// - returns a LoadingState<Data> with status 'error'
-function createError(message: string): LoadingState {
-	const errorState: ErrorState = {
-		status: 'error',
-		error: message
-	}
+const merged = merge({ a: 1 }, { b: 2 })    // { a: 1, b: 2 }
+console.log(merged)
 
-	return errorState
-}
-
-const userState = createSuccess({ id: 1, name: 'Ada' })
-console.log(userState)
-const errorState = createError('Failed to load user')
-console.log(errorState)
-
-// 🐨 Export `createSuccess` and `createError`. Tests import these by name.
-export { createSuccess, createError }
+// 🐨 Export `getId`, `getProperty`, and `merge`. Tests import these
+// by name and check inferred types.
+export { getId, getProperty, merge }

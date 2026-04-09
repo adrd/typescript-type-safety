@@ -1,5 +1,5 @@
 {
-  "name": "exercises_06.generics_02.problem.generic-types",
+  "name": "exercises_06.generics_03.problem.constraints",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

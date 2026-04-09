@@ -2,138 +2,178 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-type User = { id: number; name: string }
-
-await test('createSuccess is exported', () => {
+await test('getId is exported', () => {
 	assert.ok(
-		'createSuccess' in solution,
-		'🚨 Make sure you export "createSuccess" - add: export { createSuccess, ... }',
+		'getId' in solution,
+		'🚨 Make sure you export "getId" - add: export { getId, ... }',
 	)
 })
 
-await test('createError is exported', () => {
+await test('getProperty is exported', () => {
 	assert.ok(
-		'createError' in solution,
-		'🚨 Make sure you export "createError" - add: export { createError, ... }',
+		'getProperty' in solution,
+		'🚨 Make sure you export "getProperty" - add: export { getProperty, ... }',
 	)
 })
 
-await test('createSuccess should create a success state', () => {
-	const state = solution.createSuccess({ id: 1, name: 'Ada' })
-	assert.strictEqual(
-		state.status,
-		'success',
-		'🚨 createSuccess should create a state with status "success"',
+await test('merge is exported', () => {
+	assert.ok(
+		'merge' in solution,
+		'🚨 Make sure you export "merge" - add: export { merge, ... }',
 	)
-	if (state.status === 'success') {
-		assert.strictEqual(
-			state.data.name,
-			'Ada',
-			'🚨 state.data should contain the success data - check your LoadingState type',
-		)
-	}
 })
 
-await test('createSuccess should work with different types', () => {
-	const stringState = solution.createSuccess('hello')
-	const numberState = solution.createSuccess(42)
-	const objectState = solution.createSuccess({ id: 1, name: 'Alice' })
-
+await test('getId should work with objects that have id property', () => {
+	type User = { id: string; name: string; email: string }
+	type Product = { id: string; name: string; price: number }
+	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
+	const product: Product = { id: 'p1', name: 'Widget', price: 9.99 }
 	assert.strictEqual(
-		stringState.status,
-		'success',
-		'🚨 createSuccess should work with string types',
+		solution.getId(user),
+		'1',
+		'🚨 getId should work with User objects - ensure your generic constraint includes id property',
 	)
 	assert.strictEqual(
-		numberState.status,
-		'success',
-		'🚨 createSuccess should work with number types',
+		solution.getId(product),
+		'p1',
+		'🚨 getId should work with Product objects - ensure your generic constraint includes id property',
 	)
-	assert.strictEqual(
-		objectState.status,
-		'success',
-		'🚨 createSuccess should work with object types',
-	)
-
-	if (stringState.status === 'success')
-		assert.strictEqual(
-			stringState.data,
-			'hello',
-			'🚨 stringState.data should be "hello" - verify generic type inference',
-		)
-	if (numberState.status === 'success')
-		assert.strictEqual(
-			numberState.data,
-			42,
-			'🚨 numberState.data should be 42 - verify generic type inference',
-		)
-	if (objectState.status === 'success')
-		assert.deepStrictEqual(
-			objectState.data,
-			{ id: 1, name: 'Alice' },
-			'🚨 objectState.data should match the input object - verify generic type inference',
-		)
 })
 
-await test('createError should create an error state', () => {
-	const state = solution.createError('Failed to load')
+await test('getProperty should access properties safely', () => {
+	type User = { id: string; name: string; email: string }
+	type Product = { id: string; name: string; price: number }
+	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
+	const product: Product = { id: 'p1', name: 'Widget', price: 9.99 }
 	assert.strictEqual(
-		state.status,
-		'error',
-		'🚨 createError should create a state with status "error"',
+		solution.getProperty(user, 'id'),
+		'1',
+		'🚨 getProperty should access id property - check your generic keyof constraint',
 	)
-	if (state.status === 'error') {
-		assert.strictEqual(
-			state.error,
-			'Failed to load',
-			'🚨 state.error should contain the error message - check your LoadingState type',
-		)
-	}
+	assert.strictEqual(
+		solution.getProperty(user, 'name'),
+		'Alice',
+		'🚨 getProperty should access name property - check your generic keyof constraint',
+	)
+	assert.strictEqual(
+		solution.getProperty(user, 'email'),
+		'alice@example.com',
+		'🚨 getProperty should access email property - check your generic keyof constraint',
+	)
+	assert.strictEqual(
+		solution.getProperty(product, 'id'),
+		'p1',
+		'🚨 getProperty should access id property - check your generic keyof constraint',
+	)
+	assert.strictEqual(
+		solution.getProperty(product, 'name'),
+		'Widget',
+		'🚨 getProperty should access name property - check your generic keyof constraint',
+	)
+	assert.strictEqual(
+		solution.getProperty(product, 'price'),
+		9.99,
+		'🚨 getProperty should access price property - check your generic keyof constraint',
+	)
 })
 
-await test('LoadingState should discriminate correctly', () => {
-	const success = solution.createSuccess('test')
-	const error = solution.createError('error message')
-
+await test('merge should combine two objects', () => {
+	const merged = solution.merge({ a: 1, b: 2 }, { c: 3, d: 4 })
 	assert.strictEqual(
-		success.status,
-		'success',
-		'🚨 success.status should be "success" - verify your LoadingState discriminated union',
+		merged.a,
+		1,
+		'🚨 merge should combine properties from both objects - check your generic intersection type',
 	)
 	assert.strictEqual(
-		error.status,
-		'error',
-		'🚨 error.status should be "error" - verify your LoadingState discriminated union',
+		merged.b,
+		2,
+		'🚨 merge should combine properties from both objects - check your generic intersection type',
 	)
-
-	if (success.status === 'success') {
-		assert.strictEqual(
-			success.data,
-			'test',
-			'🚨 success.data should be accessible - verify your LoadingState discriminated union',
-		)
-	}
-	if (error.status === 'error') {
-		assert.strictEqual(
-			error.error,
-			'error message',
-			'🚨 error.error should be accessible - verify your LoadingState discriminated union',
-		)
-	}
+	assert.strictEqual(
+		merged.c,
+		3,
+		'🚨 merge should combine properties from both objects - check your generic intersection type',
+	)
+	assert.strictEqual(
+		merged.d,
+		4,
+		'🚨 merge should combine properties from both objects - check your generic intersection type',
+	)
 })
 
-await test('LoadingState should preserve generic types', () => {
-	const userState = solution.createSuccess<User>({ id: 1, name: 'Ada' })
-	if (userState.status === 'success') {
-		assert.strictEqual(
-			typeof userState.data.id,
-			'number',
-			'🚨 userState.data.id should be type "number" - verify generic type preservation',
-		)
-		assert.strictEqual(
-			typeof userState.data.name,
-			'string',
-			'🚨 userState.data.name should be type "string" - verify generic type preservation',
-		)
-	}
+await test('merge should override properties from first object', () => {
+	const mergedOverride = solution.merge({ a: 1, b: 2 }, { b: 3, c: 4 })
+	assert.strictEqual(
+		mergedOverride.a,
+		1,
+		'🚨 merge should preserve properties from first object - check your merge implementation',
+	)
+	assert.strictEqual(
+		mergedOverride.b,
+		3,
+		'🚨 merge should override properties from second object - check your merge implementation',
+	) // Overridden by second object
+	assert.strictEqual(
+		mergedOverride.c,
+		4,
+		'🚨 merge should add properties from second object - check your merge implementation',
+	)
+})
+
+await test('merge should work with different object types', () => {
+	const mergedDifferent = solution.merge({ name: 'Alice' }, { age: 30 })
+	assert.strictEqual(
+		mergedDifferent.name,
+		'Alice',
+		'🚨 merge should work with different object types - check your generic type handling',
+	)
+	assert.strictEqual(
+		mergedDifferent.age,
+		30,
+		'🚨 merge should work with different object types - check your generic type handling',
+	)
+})
+
+await test('getProperty should have correct return types', () => {
+	type User = { id: string; name: string; email: string }
+	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
+	assert.strictEqual(
+		typeof solution.getProperty(user, 'id'),
+		'string',
+		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
+	)
+	assert.strictEqual(
+		typeof solution.getProperty(user, 'name'),
+		'string',
+		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
+	)
+	assert.strictEqual(
+		typeof solution.getProperty(user, 'email'),
+		'string',
+		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
+	)
+})
+
+await test('merge should preserve type information', () => {
+	const mergedTypes = solution.merge({ a: 1, b: 'test' }, { c: true, d: 42 })
+	assert.strictEqual(
+		typeof mergedTypes.a,
+		'number',
+		'🚨 merge should preserve type information - verify your generic intersection type',
+	)
+	assert.strictEqual(
+		typeof mergedTypes.b,
+		'string',
+		'🚨 merge should preserve type information - verify your generic intersection type',
+	)
+	assert.strictEqual(
+		typeof mergedTypes.c,
+		'boolean',
+		'🚨 merge should preserve type information - verify your generic intersection type',
+	)
+	assert.strictEqual(
+		typeof mergedTypes.d,
+		'number',
+		'🚨 merge should preserve type information - verify your generic intersection type',
+	)
 })

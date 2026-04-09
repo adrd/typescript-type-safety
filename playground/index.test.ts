@@ -2,47 +2,109 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('config is exported', () => {
+await test('OrderStatus is exported', () => {
 	assert.ok(
-		'config' in solution,
-		'🚨 Make sure you export "config" - add: export { config, ... }',
+		'OrderStatus' in solution,
+		'🚨 Make sure you export "OrderStatus" - add: export { OrderStatus, ... }',
 	)
 })
 
-await test('getTheme is exported', () => {
+await test('order is exported', () => {
 	assert.ok(
-		'getTheme' in solution,
-		'🚨 Make sure you export "getTheme" - add: export { getTheme, ... }',
+		'order' in solution,
+		'🚨 Make sure you export "order" - add: export { order, ... }',
 	)
 })
 
-await test('Config should have appName from base interface', () => {
+await test('getStatusMessage is exported', () => {
+	assert.ok(
+		'getStatusMessage' in solution,
+		'🚨 Make sure you export "getStatusMessage" - add: export { getStatusMessage, ... }',
+	)
+})
+
+await test('OrderStatus enum should have correct values', () => {
 	assert.strictEqual(
-		typeof solution.config.appName,
-		'string',
-		'🚨 config.appName should be a string - this comes from the base Config interface',
+		solution.OrderStatus.Pending,
+		'pending',
+		'🚨 OrderStatus.Pending should be "pending" - string enums use the assigned string value',
 	)
-})
-
-await test('Config should have theme from merged declaration', () => {
-	assert.ok(
-		solution.config.theme === 'light' || solution.config.theme === 'dark',
-		'🚨 config.theme should be "light" or "dark" - use declaration merging to add this property',
-	)
-})
-
-await test('Config should have maxConnections from merged declaration', () => {
 	assert.strictEqual(
-		typeof solution.config.maxConnections,
-		'number',
-		'🚨 config.maxConnections should be a number - use declaration merging to add this property',
+		solution.OrderStatus.Processing,
+		'processing',
+		'🚨 OrderStatus.Processing should be "processing" - verify each enum member has the correct string value',
+	)
+	assert.strictEqual(
+		solution.OrderStatus.Shipped,
+		'shipped',
+		'🚨 OrderStatus.Shipped should be "shipped" - string enum values match their assigned strings',
+	)
+	assert.strictEqual(
+		solution.OrderStatus.Delivered,
+		'delivered',
+		'🚨 OrderStatus.Delivered should be "delivered" - check that all enum values are correctly assigned',
 	)
 })
 
-await test('getTheme should return the theme from config', () => {
-	const result = solution.getTheme(solution.config)
+await test('Order object should use OrderStatus enum correctly', () => {
+	const validStatuses = [
+		solution.OrderStatus.Pending,
+		solution.OrderStatus.Processing,
+		solution.OrderStatus.Shipped,
+		solution.OrderStatus.Delivered,
+	]
 	assert.ok(
-		result === 'light' || result === 'dark',
-		'🚨 getTheme should return the theme property from the config',
+		validStatuses.includes(solution.order.status),
+		'🚨 order.status should be one of the OrderStatus enum values',
+	)
+	assert.ok(
+		typeof solution.order.id === 'string' && solution.order.id.length > 0,
+		'🚨 order.id should be a non-empty string',
+	)
+	assert.ok(
+		typeof solution.order.customerName === 'string' &&
+			solution.order.customerName.length > 0,
+		'🚨 order.customerName should be a non-empty string',
+	)
+})
+
+await test('getStatusMessage should return a message for each status', () => {
+	// Each status should return a non-empty string message
+	const pendingMsg = solution.getStatusMessage(solution.OrderStatus.Pending)
+	assert.ok(
+		typeof pendingMsg === 'string' && pendingMsg.length > 0,
+		'🚨 getStatusMessage(OrderStatus.Pending) should return a message string',
+	)
+
+	const processingMsg = solution.getStatusMessage(
+		solution.OrderStatus.Processing,
+	)
+	assert.ok(
+		typeof processingMsg === 'string' && processingMsg.length > 0,
+		'🚨 getStatusMessage(OrderStatus.Processing) should return a message string',
+	)
+
+	const shippedMsg = solution.getStatusMessage(solution.OrderStatus.Shipped)
+	assert.ok(
+		typeof shippedMsg === 'string' && shippedMsg.length > 0,
+		'🚨 getStatusMessage(OrderStatus.Shipped) should return a message string',
+	)
+
+	const deliveredMsg = solution.getStatusMessage(solution.OrderStatus.Delivered)
+	assert.ok(
+		typeof deliveredMsg === 'string' && deliveredMsg.length > 0,
+		'🚨 getStatusMessage(OrderStatus.Delivered) should return a message string',
+	)
+
+	// Messages should be different for different statuses
+	const messages = new Set([
+		pendingMsg,
+		processingMsg,
+		shippedMsg,
+		deliveredMsg,
+	])
+	assert.ok(
+		messages.size === 4,
+		'🚨 Each status should return a unique message',
 	)
 })

@@ -1,8 +1,8 @@
 {
-  "name": "exercises_07.interfaces_03.problem.declaration-merging",
+  "name": "exercises_08.enums_01.problem.string-enums",
   "type": "module",
   "scripts": {
-    "start": "npx @kentcdodds/log-module ./index.ts",
-    "test": "node --test index.test.ts && npx @kentcdodds/typecheck-modules ."
+    "start": "npx --node-options=\"--experimental-transform-types\" @kentcdodds/log-module ./index.ts",
+    "test": "node --experimental-transform-types --test index.test.ts"
   }
 }

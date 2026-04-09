@@ -1,47 +1,13 @@
-# Generic Constraints
+# Object Shapes
 
-<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/6-generics/constraints" />
+<EpicVideo url="https://www.epicweb.dev/workshops/type-safety/7-interfaces/object-shapes" />
 
-👨‍💼 Sometimes you need to limit what types can be used with a generic. For
-example, a function that accesses `.length` only works with types that have a
-`length` property.
-
-```ts
-// ❌ Error: Value might not have .length
-function logLength<Value>(value: Value) {
-	console.log(value.length)
-}
-
-// ✅ Constrain Value to types with length
-function logLength<Value extends { length: number }>(value: Value) {
-	console.log(value.length) // Safe!
-}
-
-logLength('hello') // ✅ strings have length
-logLength([1, 2, 3]) // ✅ arrays have length
-logLength(42) // ❌ Error: number has no length
-```
-
-Use `extends` to add constraints.
+👨‍💼 Let's create interfaces for our domain objects. Interfaces are the standard
+way to define object shapes in TypeScript.
 
 🐨 Open <InlineFile file="index.ts" /> and:
 
-1. Create a constrained function that requires objects with an `id` property
-2. Use `keyof` constraint for type-safe property access (we'll cover type operators in depth in the Advanced TypeScript workshop)
-3. Create a function with multiple constrained type parameters
+1. Create a `Product` interface with a union type property
+2. Create a function that accepts this interface
 
-<callout-info>
-	This is a small preview of **type operators**. We'll dive deeper into these in
-	the Advanced TypeScript workshop.
-
-    `keyof ObjectType` produces a union of all property names of type ObjectType.
-    For example, if ObjectType is `{ name: string; age: number }`, then
-    `keyof ObjectType` is `'name' | 'age'`.
-
-    `ObjectType[Key]` is an **indexed access type** - it gives you the type of
-    property Key on type ObjectType. If ObjectType is `{ name: string }` and Key
-    is `'name'`, then `ObjectType[Key]` is `string`.
-
-</callout-info>
-
-📜 [TypeScript Handbook - Generic Constraints](https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints)
+📜 [TypeScript Handbook - Interfaces](https://www.typescriptlang.org/docs/handbook/2/objects.html)

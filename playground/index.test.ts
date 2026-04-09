@@ -2,178 +2,72 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('getId is exported', () => {
+await test('getProductSummary is exported', () => {
 	assert.ok(
-		'getId' in solution,
-		'🚨 Make sure you export "getId" - add: export { getId, ... }',
+		'getProductSummary' in solution,
+		'🚨 Make sure you export "getProductSummary" - add: export { getProductSummary, ... }',
 	)
 })
 
-await test('getProperty is exported', () => {
+await test('product is exported', () => {
 	assert.ok(
-		'getProperty' in solution,
-		'🚨 Make sure you export "getProperty" - add: export { getProperty, ... }',
+		'product' in solution,
+		'🚨 Make sure you export "product" - add: export { product, ... }',
 	)
 })
 
-await test('merge is exported', () => {
+await test('productWithDesc is exported', () => {
 	assert.ok(
-		'merge' in solution,
-		'🚨 Make sure you export "merge" - add: export { merge, ... }',
+		'productWithDesc' in solution,
+		'🚨 Make sure you export "productWithDesc" - add: export { productWithDesc, ... }',
 	)
 })
 
-await test('getId should work with objects that have id property', () => {
-	type User = { id: string; name: string; email: string }
-	type Product = { id: string; name: string; price: number }
-	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
-	const product: Product = { id: 'p1', name: 'Widget', price: 9.99 }
-	assert.strictEqual(
-		solution.getId(user),
-		'1',
-		'🚨 getId should work with User objects - ensure your generic constraint includes id property',
+await test('getProductSummary should format products correctly', () => {
+	const noDescResult = solution.getProductSummary(solution.product)
+	const withDescResult = solution.getProductSummary(solution.productWithDesc)
+
+	// Results should include product name and price
+	assert.ok(
+		typeof noDescResult === 'string' && noDescResult.length > 0,
+		'🚨 getProductSummary should return a non-empty string',
 	)
-	assert.strictEqual(
-		solution.getId(product),
-		'p1',
-		'🚨 getId should work with Product objects - ensure your generic constraint includes id property',
+	assert.ok(
+		typeof withDescResult === 'string' && withDescResult.length > 0,
+		'🚨 getProductSummary should return a non-empty string',
+	)
+	// Results should be different when description is present vs absent
+	assert.notStrictEqual(
+		noDescResult,
+		withDescResult,
+		'🚨 getProductSummary should produce different output when description is present vs absent',
 	)
 })
 
-await test('getProperty should access properties safely', () => {
-	type User = { id: string; name: string; email: string }
-	type Product = { id: string; name: string; price: number }
-	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
-	const product: Product = { id: 'p1', name: 'Widget', price: 9.99 }
-	assert.strictEqual(
-		solution.getProperty(user, 'id'),
-		'1',
-		'🚨 getProperty should access id property - check your generic keyof constraint',
+await test('Product interface should include status union type', () => {
+	assert.ok(
+		solution.product.status === 'active' ||
+			solution.product.status === 'inactive' ||
+			solution.product.status === 'discontinued',
+		'🚨 product.status should be one of: "active", "inactive", or "discontinued" - verify your Product interface includes status property with union type',
 	)
-	assert.strictEqual(
-		solution.getProperty(user, 'name'),
-		'Alice',
-		'🚨 getProperty should access name property - check your generic keyof constraint',
-	)
-	assert.strictEqual(
-		solution.getProperty(user, 'email'),
-		'alice@example.com',
-		'🚨 getProperty should access email property - check your generic keyof constraint',
-	)
-	assert.strictEqual(
-		solution.getProperty(product, 'id'),
-		'p1',
-		'🚨 getProperty should access id property - check your generic keyof constraint',
-	)
-	assert.strictEqual(
-		solution.getProperty(product, 'name'),
-		'Widget',
-		'🚨 getProperty should access name property - check your generic keyof constraint',
-	)
-	assert.strictEqual(
-		solution.getProperty(product, 'price'),
-		9.99,
-		'🚨 getProperty should access price property - check your generic keyof constraint',
+	assert.ok(
+		solution.productWithDesc.status === 'active' ||
+			solution.productWithDesc.status === 'inactive' ||
+			solution.productWithDesc.status === 'discontinued',
+		'🚨 productWithDesc.status should be one of: "active", "inactive", or "discontinued" - verify your Product interface includes status property with union type',
 	)
 })
 
-await test('merge should combine two objects', () => {
-	const merged = solution.merge({ a: 1, b: 2 }, { c: 3, d: 4 })
+await test('Product interface should allow optional description', () => {
 	assert.strictEqual(
-		merged.a,
-		1,
-		'🚨 merge should combine properties from both objects - check your generic intersection type',
+		solution.product.description === undefined,
+		true,
+		'🚨 product.description should be undefined when not provided - verify description is optional in Product interface',
 	)
 	assert.strictEqual(
-		merged.b,
-		2,
-		'🚨 merge should combine properties from both objects - check your generic intersection type',
-	)
-	assert.strictEqual(
-		merged.c,
-		3,
-		'🚨 merge should combine properties from both objects - check your generic intersection type',
-	)
-	assert.strictEqual(
-		merged.d,
-		4,
-		'🚨 merge should combine properties from both objects - check your generic intersection type',
-	)
-})
-
-await test('merge should override properties from first object', () => {
-	const mergedOverride = solution.merge({ a: 1, b: 2 }, { b: 3, c: 4 })
-	assert.strictEqual(
-		mergedOverride.a,
-		1,
-		'🚨 merge should preserve properties from first object - check your merge implementation',
-	)
-	assert.strictEqual(
-		mergedOverride.b,
-		3,
-		'🚨 merge should override properties from second object - check your merge implementation',
-	) // Overridden by second object
-	assert.strictEqual(
-		mergedOverride.c,
-		4,
-		'🚨 merge should add properties from second object - check your merge implementation',
-	)
-})
-
-await test('merge should work with different object types', () => {
-	const mergedDifferent = solution.merge({ name: 'Alice' }, { age: 30 })
-	assert.strictEqual(
-		mergedDifferent.name,
-		'Alice',
-		'🚨 merge should work with different object types - check your generic type handling',
-	)
-	assert.strictEqual(
-		mergedDifferent.age,
-		30,
-		'🚨 merge should work with different object types - check your generic type handling',
-	)
-})
-
-await test('getProperty should have correct return types', () => {
-	type User = { id: string; name: string; email: string }
-	const user: User = { id: '1', name: 'Alice', email: 'alice@example.com' }
-	assert.strictEqual(
-		typeof solution.getProperty(user, 'id'),
-		'string',
-		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
-	)
-	assert.strictEqual(
-		typeof solution.getProperty(user, 'name'),
-		'string',
-		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
-	)
-	assert.strictEqual(
-		typeof solution.getProperty(user, 'email'),
-		'string',
-		'🚨 getProperty should preserve return types - verify your generic keyof constraint',
-	)
-})
-
-await test('merge should preserve type information', () => {
-	const mergedTypes = solution.merge({ a: 1, b: 'test' }, { c: true, d: 42 })
-	assert.strictEqual(
-		typeof mergedTypes.a,
-		'number',
-		'🚨 merge should preserve type information - verify your generic intersection type',
-	)
-	assert.strictEqual(
-		typeof mergedTypes.b,
-		'string',
-		'🚨 merge should preserve type information - verify your generic intersection type',
-	)
-	assert.strictEqual(
-		typeof mergedTypes.c,
-		'boolean',
-		'🚨 merge should preserve type information - verify your generic intersection type',
-	)
-	assert.strictEqual(
-		typeof mergedTypes.d,
-		'number',
-		'🚨 merge should preserve type information - verify your generic intersection type',
+		solution.productWithDesc.description,
+		'Has description',
+		'🚨 productWithDesc.description should be "Has description" when provided - verify description is optional in Product interface',
 	)
 })

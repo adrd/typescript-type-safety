@@ -1,41 +1,44 @@
-// Generic Constraints
+// Defining Object Shapes with Interfaces
 
-// 🐨 Create a function `getId` that:
-// - Takes any object type with an `id: string` property
-// - Returns the id
-// 💰 Limit ItemWithId to objects with an id property
-function getId<ItemWithId extends { id: string }>(object: ItemWithId): string {
-	return object.id
+// 🐨 Create a Product interface with:
+// - id: string
+// - name: string
+// - price: number
+// - status: 'active' | 'inactive' | 'discontinued'
+// - description?: string (optional)
+interface Product {
+	id: string,
+	name: string,
+	price: number,
+	status: 'active' | 'inactive' | 'discontinued'
+	description?: string
 }
 
-// 🐨 Create a function `getProperty` that:
-// - Takes an object ObjectType and a key Key (where Key is a key of ObjectType)
-// - Returns the value at that key with correct type
-// 💰 Make sure the return type matches the property type
-function getProperty<ObjectType, Key extends keyof ObjectType>(object: ObjectType, key: Key): ObjectType[Key] {
-	return object[key]
+// 🐨 Create a function `getProductSummary` that takes a Product
+// and returns a string summary
+function getProductSummary(product: Product): string {
+	const desc = product.description ?? 'No description'
+	
+	return `${product.name} - $${product.price}: ${desc}`
 }
 
-const user = { id: '1', name: 'Alice', email: 'alice@example.com' }
-console.log(getId(user))                    // '1'
-console.log(getProperty(user, 'email'))     // 'alice@example.com'
-
-// 🐨 Create a function `merge` that:
-// - Takes two objects of types Left and Right (both must be objects)
-// - Returns a merged object of type Left & Right
-// 💰 Both parameters should be objects
-function merge<Left extends object, Right extends object>(left: Left, right: Right): Left & Right {
-	const obj = {
-		...left,
-		...right
-	}
-
-	return obj
+// 🐨 Create sample `product` and `productWithDesc` values that
+// match your interface.
+const product: Product = {
+	id: 'p-1',
+	name: 'Laptop',
+	price: 29.99,
+	status: 'active'
 }
 
-const merged = merge({ a: 1 }, { b: 2 })    // { a: 1, b: 2 }
-console.log(merged)
+const productWithDesc: Product = {
+	...product,
+	description: 'Laptop description'
+}
 
-// 🐨 Export `getId`, `getProperty`, and `merge`. Tests import these
-// by name and check inferred types.
-export { getId, getProperty, merge }
+console.log(getProductSummary(product))
+console.log(getProductSummary(productWithDesc))
+
+// 🐨 Export `getProductSummary`, `product`, and `productWithDesc`.
+// Tests import these by name and check behavior and shapes.
+export { getProductSummary, product, productWithDesc }

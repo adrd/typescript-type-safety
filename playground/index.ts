@@ -1,55 +1,36 @@
-// Combining Types with Intersection
+// Understanding any vs unknown
 
-// 🐨 Create base types named `WithId`, `WithTimestamps`, and `WithAuthor`.
-// Use these properties:
-// - WithId: id
-// - WithTimestamps: createdAt, updatedAt
-// - WithAuthor: authorId, authorName
-type WithId = { id: string }
-type WithTimestamps = { createdAt: Date, updatedAt: Date }
-type WithAuthor = { authorId: string, authorName: string }
-
-// 🐨 Create a User type by combining WithId and WithTimestamps
-// plus name and email properties
-type User = WithId & WithTimestamps & { name: string; email: string }
-
-// 🐨 Create a Post type by combining WithId, WithTimestamps, and WithAuthor
-// plus title and content properties
-type Post = WithId & WithTimestamps & WithAuthor & { title: string; content: string }
-
-// 🐨 Create a Comment type by combining WithId, WithTimestamps, and WithAuthor
-// plus text and postId properties
-type Comment = WithId & WithTimestamps & WithAuthor & { text: string; postId: string }
-
-// 🐨 Create sample `user`, `post`, and `comment` values that match your types.
-// 🐨 Export `user`, `post`, and `comment`. Tests import these by name and check
-// their shapes.
-const user: User = {
-	id: "user-1",
-	createdAt: new Date('2024-04-09'),
-	updatedAt: new Date(),
-	name: "Alice",
-	email: "alice@test.com"
+// Example of `any` - no type checking
+function dangerousProcess(value: any): string {
+	// These all compile but might crash at runtime!
+	return value.toUpperCase()
 }
 
-const post: Post = {
-	id: "post-1",
-	createdAt: new Date('2024-04-09'),
-	updatedAt: new Date(),
-	authorId: user.id,
-	authorName: user.name,
-	title: "My post",
-	content: "abba"
+console.log(dangerousProcess('example'))
+// console.log(dangerousProcess(123))
+
+// 🐨 Rewrite this function using `unknown` instead of `any`.
+// Handle string, number, and at least one other type safely.
+function safeProcess(value: unknown): string {
+	
+	if (typeof value === 'string') {
+		return value.toUpperCase()
+	}
+
+	
+	if (typeof value === 'number') {
+		return value.toFixed(2)
+	}
+
+	if (typeof value === 'boolean')
+		return value ? 'true' : 'false'
+
+	return String(value)
 }
 
-const comment: Comment = {
-	id: "comment-1",
-	createdAt: new Date('2024-04-09'),
-	updatedAt: new Date(),
-	authorId: user.id,
-	authorName: user.name,
-	text: "Post updated",
-	postId: post.id
-}
+console.log(safeProcess('example'))
+console.log(safeProcess(19.99))
+console.log(safeProcess(true))
 
-export { user, post, comment }
+// 🐨 Export `safeProcess`. Tests import it by name and check runtime behavior.
+export { safeProcess }

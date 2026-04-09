@@ -1,5 +1,5 @@
 {
-  "name": "exercises_04.intersection-types_01.problem.combining-types",
+  "name": "exercises_05.any-vs-unknown_01.problem.escape-hatches",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

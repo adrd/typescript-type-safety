@@ -1,5 +1,5 @@
 {
-  "name": "exercises_06.generics_01.problem.generic-functions",
+  "name": "exercises_06.generics_02.problem.generic-types",
   "type": "module",
   "scripts": {
     "start": "npx @kentcdodds/log-module ./index.ts",

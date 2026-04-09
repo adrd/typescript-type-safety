@@ -2,65 +2,138 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as solution from './index.ts'
 
-await test('identity is exported', () => {
+type User = { id: number; name: string }
+
+await test('createSuccess is exported', () => {
 	assert.ok(
-		'identity' in solution,
-		'🚨 Make sure you export "identity" - add: export { identity, ... }',
+		'createSuccess' in solution,
+		'🚨 Make sure you export "createSuccess" - add: export { createSuccess, ... }',
 	)
 })
 
-await test('last is exported', () => {
+await test('createError is exported', () => {
 	assert.ok(
-		'last' in solution,
-		'🚨 Make sure you export "last" - add: export { last, ... }',
+		'createError' in solution,
+		'🚨 Make sure you export "createError" - add: export { createError, ... }',
 	)
 })
 
-await test('identity should return the same value', () => {
+await test('createSuccess should create a success state', () => {
+	const state = solution.createSuccess({ id: 1, name: 'Ada' })
 	assert.strictEqual(
-		solution.identity('hello'),
-		'hello',
-		'🚨 identity should return the same string value - check your generic function implementation',
+		state.status,
+		'success',
+		'🚨 createSuccess should create a state with status "success"',
 	)
-	assert.strictEqual(
-		solution.identity(42),
-		42,
-		'🚨 identity should return the same number value - check your generic function implementation',
-	)
-	assert.strictEqual(
-		solution.identity(true),
-		true,
-		'🚨 identity should return the same boolean value - check your generic function implementation',
-	)
-	assert.strictEqual(
-		solution.identity(null),
-		null,
-		'🚨 identity should return the same null value - check your generic function implementation',
-	)
+	if (state.status === 'success') {
+		assert.strictEqual(
+			state.data.name,
+			'Ada',
+			'🚨 state.data should contain the success data - check your LoadingState type',
+		)
+	}
 })
 
-await test('last should return last element of array', () => {
+await test('createSuccess should work with different types', () => {
+	const stringState = solution.createSuccess('hello')
+	const numberState = solution.createSuccess(42)
+	const objectState = solution.createSuccess({ id: 1, name: 'Alice' })
+
 	assert.strictEqual(
-		solution.last([1, 2, 3]),
-		3,
-		'🚨 last should return the last number element - check your generic array function',
+		stringState.status,
+		'success',
+		'🚨 createSuccess should work with string types',
 	)
 	assert.strictEqual(
-		solution.last(['a', 'b', 'c']),
-		'c',
-		'🚨 last should return the last string element - check your generic array function',
+		numberState.status,
+		'success',
+		'🚨 createSuccess should work with number types',
 	)
 	assert.strictEqual(
-		solution.last([true, false]),
-		false,
-		'🚨 last should return the last boolean element - check your generic array function',
+		objectState.status,
+		'success',
+		'🚨 createSuccess should work with object types',
 	)
+
+	if (stringState.status === 'success')
+		assert.strictEqual(
+			stringState.data,
+			'hello',
+			'🚨 stringState.data should be "hello" - verify generic type inference',
+		)
+	if (numberState.status === 'success')
+		assert.strictEqual(
+			numberState.data,
+			42,
+			'🚨 numberState.data should be 42 - verify generic type inference',
+		)
+	if (objectState.status === 'success')
+		assert.deepStrictEqual(
+			objectState.data,
+			{ id: 1, name: 'Alice' },
+			'🚨 objectState.data should match the input object - verify generic type inference',
+		)
 })
 
-await test('last should return undefined for empty array', () => {
+await test('createError should create an error state', () => {
+	const state = solution.createError('Failed to load')
 	assert.strictEqual(
-		solution.last([]),
-		undefined,
-		'🚨 last should return undefined for empty arrays - check your generic array function',
+		state.status,
+		'error',
+		'🚨 createError should create a state with status "error"',
 	)
+	if (state.status === 'error') {
+		assert.strictEqual(
+			state.error,
+			'Failed to load',
+			'🚨 state.error should contain the error message - check your LoadingState type',
+		)
+	}
+})
+
+await test('LoadingState should discriminate correctly', () => {
+	const success = solution.createSuccess('test')
+	const error = solution.createError('error message')
+
+	assert.strictEqual(
+		success.status,
+		'success',
+		'🚨 success.status should be "success" - verify your LoadingState discriminated union',
+	)
+	assert.strictEqual(
+		error.status,
+		'error',
+		'🚨 error.status should be "error" - verify your LoadingState discriminated union',
+	)
+
+	if (success.status === 'success') {
+		assert.strictEqual(
+			success.data,
+			'test',
+			'🚨 success.data should be accessible - verify your LoadingState discriminated union',
+		)
+	}
+	if (error.status === 'error') {
+		assert.strictEqual(
+			error.error,
+			'error message',
+			'🚨 error.error should be accessible - verify your LoadingState discriminated union',
+		)
+	}
+})
+
+await test('LoadingState should preserve generic types', () => {
+	const userState = solution.createSuccess<User>({ id: 1, name: 'Ada' })
+	if (userState.status === 'success') {
+		assert.strictEqual(
+			typeof userState.data.id,
+			'number',
+			'🚨 userState.data.id should be type "number" - verify generic type preservation',
+		)
+		assert.strictEqual(
+			typeof userState.data.name,
+			'string',
+			'🚨 userState.data.name should be type "string" - verify generic type preservation',
+		)
+	}
 })
